@@ -1,5 +1,8 @@
 ---
 import { Image } from 'astro:assets';
+import facebook from '../assets/sns-facebook.svg';
+import instagram from '../assets/sns-instagram.svg';
+import x from '../assets/sns-x.svg';
 import type { EventData } from '../lib/events';
 import BigDate from './BigDate.astro';
 
@@ -11,6 +14,12 @@ interface Props {
 const { event: e, plain = false } = Astro.props;
 const online = e.venues.length === 0 ? 'オンライン開催' : e.online && 'オンライン参加可能';
 const [venue] = e.venues;
+const places = [...e.venues.map((v) => v.area), ...(e.online || e.venues.length === 0 ? ['オンライン'] : [])];
+const share = `https://x.com/intent/tweet?${new URLSearchParams({
+  text: `${e.title} (${places.join('/')})`,
+  url: e.connpass,
+  hashtags: '甲斐国もくもく会',
+})}`;
 ---
 
 {/* 地域は、1会場なら丸いバッジ、複数なら会場ごとのラベルで示す */}
@@ -34,3 +43,9 @@ const [venue] = e.venues;
 </ul>
 <p class="fee">{[`参加費 ${e.fee}`, online].filter(Boolean).join(' / ')}{e.note && <><br />{e.note}</>}</p>
 <a class="cta" href={e.connpass}>申し込みはこちら</a>
+{/* どれも次回のお知らせへのリンクなので、会場ではなくここに置く */}
+<p class="sns">
+  {e.facebook && <a href={e.facebook}><img src={facebook.src} alt="Facebookのイベントページ" width="32" height="32" /></a>}
+  <a href={share}><img src={x.src} alt="Xでシェア" width="32" height="32" /></a>
+  {e.instagram && <a href={e.instagram}><img src={instagram.src} alt="Instagram" width="32" height="32" /></a>}
+</p>
