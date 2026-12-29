@@ -221,6 +221,12 @@ main > * { min-width: 0; }
 .discord p:not(.say, .more) { max-width: 40rem; margin: 0 auto var(--s2); }
 .shot { max-width: min(100%, 60rem); margin: var(--s4) auto 0; border-radius: 1rem; }
 
+/* 幅の狭いスマホでは折り返しが増えるので、それより広いときだけ大きくする */
+@media (min-width: 360px) {
+  .tagline { font-size: var(--t3); }
+  .tagline b { font-size: var(--t4); }
+  .fee { font-size: var(--t2); }
+}
 @media (min-width: 900px) {
   :root { --edge: 1.25rem; --radius: 2rem; }
   main { grid-template-columns: 1fr 1fr; }
@@ -244,10 +250,9 @@ main > * { min-width: 0; }
   /* 次回が未定で中身が短いときも、見出しの後ろが写真の白い壁になる高さを保つ */
   .hero { justify-items: start; align-content: start; min-height: 35.5rem; padding: var(--s4); }
   .hero-photo { object-position: center 60%; }
-  .tagline { text-align: left; font-size: var(--t3); }
+  .tagline { text-align: left; }
   .tagline mark { padding-inline: 0; }
   .area { top: -2rem; }
-  .tagline b { font-size: var(--t4); }
   .notice { width: 29rem; padding: var(--s3); }
   .notice-image { width: 15rem; margin-bottom: var(--s1); }
   .story .prose { padding-inline: 0; }
@@ -255,5 +260,12 @@ main > * { min-width: 0; }
   .actions { grid-template-columns: 1fr 1fr; }
   .swipe { margin-inline: calc(-1 * var(--s4)); padding-inline: var(--s4); scroll-padding-inline: var(--s4); }
   .report { grid-template-columns: minmax(0, 40rem) minmax(17rem, 1fr); }
+}
+/* お知らせの枠と横に並ぶ幅があるときだけ、紹介文を写真の右上へ大きく置く */
+@media (min-width: 1100px) {
+  .hero { grid-template-columns: auto 1fr; align-content: stretch; align-items: center; }
+  .hero .notice { grid-area: 1 / 1; }
+  .hero .tagline { grid-area: 1 / 2; place-self: start end; font-size: var(--t4); text-align: right; }
+  .hero .tagline b { font-size: var(--t5); }
 }
 @media (prefers-reduced-motion: reduce) { html, .swipe { scroll-behavior: auto; } }
