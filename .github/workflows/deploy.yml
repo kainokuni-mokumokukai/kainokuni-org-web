@@ -1,7 +1,9 @@
 name: Deploy to GitHub Pages
 
-# 公開方針が決まるまでは手動実行のみ
+# main に入ったら自動で公開する。手動でも実行できる
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
   # 「アンケートを設定」から、書き換えたあとのコミットを指定して呼ばれる
   workflow_call:

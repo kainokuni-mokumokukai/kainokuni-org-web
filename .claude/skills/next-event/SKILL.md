@@ -53,7 +53,7 @@ npm run check && npm run build
 
 ### 4. 公開する
 
-コミット、プッシュ、プルリクエスト、`main` への取り込み、公開は、運営の了承を得てから行う。公開は `main` に入れたあと、GitHub Actionsの「Deploy to GitHub Pages」を手動で実行する。
+コミット、プッシュ、プルリクエスト、`main` への取り込みは、運営の了承を得てから行う。`main` に入れると、GitHub Actionsの「Deploy to GitHub Pages」が動いて自動で公開されるので、取り込みの了承は公開の了承も兼ねると伝える。
 
 公開したら、運営に残りの作業を伝える。
 
