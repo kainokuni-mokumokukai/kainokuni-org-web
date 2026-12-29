@@ -1,0 +1,49 @@
+---
+import { getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import EventReport from '../../components/EventReport.astro';
+import Flow from '../../components/Flow.astro';
+import NextAccess from '../../components/NextAccess.astro';
+import Notice from '../../components/Notice.astro';
+import Base from '../../layouts/Base.astro';
+import { formatDate } from '../../lib/date';
+import { eventPhoto, getEvents, type Event } from '../../lib/events';
+import { urls } from '../../lib/urls';
+
+export async function getStaticPaths() {
+  const { all } = await getEvents();
+  return all.map((event, i) => ({ params: { number: String(event.data.number) }, props: { event, newer: all[i - 1], older: all[i + 1] } }));
+}
+interface Props {
+  event: Event;
+  newer?: Event;
+  older?: Event;
+}
+const { event, newer, older } = Astro.props;
+const e = event.data;
+const isNext = e.status === 'next';
+const { Content } = await render(event);
+const place = e.venues.map((v) => `${v.area}会場：${v.name}`).join('、') || 'オンライン開催';
+const description = `${formatDate(e.date)} ${place}。${isNext ? '参加者を募集しています。' : e.status === 'pending' ? '開催の記録です。' : '開催報告です。'}`;
+const cover = isNext ? e.noticeImage : eventPhoto(e);
+const image = cover && (await getImage({ src: cover, width: 1200, height: 630, fit: 'cover', format: 'jpg' })).src;
+---
+
+<Base title={e.title} description={description} image={image}>
+  <div class="page-head"><h1 class="event-title">{e.title}</h1>{isNext && <span class="tag">{e.special ? `次回・${e.special}` : '次回'}</span>}</div>
+  {isNext ? (
+    <>
+      <div class="card"><div class="notice plain"><Notice event={e} plain /></div></div>
+      <div class="card"><NextAccess event={e}><Fragment slot="date" /></NextAccess></div>
+      {event.body?.trim() && <div class="card wide prose-card"><div class="prose"><Content /></div></div>}
+      <Flow />
+    </>
+  ) : (
+    <div class="card wide"><EventReport event={event} /></div>
+  )}
+  <nav class="wide pager" aria-label="前後の回">
+    {older ? <a href={urls.event(older.data.number)} rel="prev">◀ #{older.data.number}</a> : <span></span>}
+    <a href={urls.events}>開催一覧</a>
+    {newer ? <a href={urls.event(newer.data.number)} rel="next">#{newer.data.number} ▶</a> : <span></span>}
+  </nav>
+</Base>

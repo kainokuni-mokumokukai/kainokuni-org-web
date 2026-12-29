@@ -1,1 +1,40 @@
 # kainokuni-org-web
+
+甲斐国もくもく会のWebサイト（Astro / GitHub Pages）。
+
+## 開発
+
+Node.js 22.23.4 以上が必要です。
+
+```sh
+npm ci
+npm run dev      # 開発サーバー
+npm run check    # 型とコンテンツの検査
+npm run build    # dist/ に出力
+```
+
+## コンテンツの更新
+
+| 内容 | 場所 |
+|---|---|
+| 次回の告知と開催報告 | `src/content/events/<3桁の回番号>/index.md`（画像も同じフォルダ） |
+| 「これまでのもくもく会」の写真（人が写っているものがおすすめ） | 各回の `thumbnail`（省略時は `photos` の1枚目） |
+| 当日の流れ | `src/data/flow.ts`（Instagramの投稿と同じ内容） |
+| 期の定義 | `src/data/terms.ts` |
+| サイト内URL | `src/lib/urls.ts` と `src/pages/` |
+
+1回の開催につき1ファイルです。告知から報告まで同じファイルを使い、URLも `/events/<回番号>/` のまま変わりません。`status` で表示が切り替わります。
+
+| 時期 | `status` | 表示 |
+|---|---|---|
+| 開催前 | `next`（1回だけ） | トップと各ページに次回として案内 |
+| 開催後、報告を書くまで | `pending` | 「開催レポート準備中」 |
+| 報告を書いたら | 行を消す | 本文に書いた開催報告 |
+
+`status: next` の回が無いときは「準備中」の表示になります。項目の一覧は `src/content.config.ts` にあります。
+
+## 公開
+
+GitHub Actions の「Deploy to GitHub Pages」を手動で実行します。事前にリポジトリ設定の Pages で Source を「GitHub Actions」にしてください。
+
+`www.kainokuni.org` 以外のURLで公開したときは、検索結果に出ないように全ページへ `noindex` が入ります。独自ドメインで公開し直すと自動で外れます。

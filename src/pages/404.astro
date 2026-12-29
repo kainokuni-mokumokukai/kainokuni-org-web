@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { urls } from '../lib/urls';
+---
+
+<Base title="ページが見つかりません" description="お探しのページは見つかりませんでした">
+  <div class="page-head"><h1>ページが見つかりません</h1></div>
+  <div class="card wide">
+    <p class="not-found">お探しのページは、移動したか、なくなった可能性があります。</p>
+    <p class="more"><a class="cta" href={urls.home}>トップへ</a></p>
+    <p class="more"><a class="cta line" href={urls.events}>開催一覧を見る</a></p>
+  </div>
+</Base>

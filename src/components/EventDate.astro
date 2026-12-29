@@ -1,0 +1,13 @@
+---
+import { dateParts, isoDate } from '../lib/date';
+
+interface Props {
+  date: Date;
+  /** "13:30" の形。省略可 */
+  time?: string;
+}
+const { date, time } = Astro.props;
+const { year, day, week } = dateParts(date);
+---
+
+<time class="event-date" datetime={time ? `${isoDate(date)}T${time}+09:00` : isoDate(date)}>{year}.<b>{day}</b>({week})</time>

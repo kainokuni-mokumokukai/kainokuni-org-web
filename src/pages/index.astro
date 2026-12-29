@@ -1,0 +1,102 @@
+---
+import { Image } from 'astro:assets';
+import NextAccess from '../components/NextAccess.astro';
+import { terms } from '../data/terms';
+import { eventPhoto, getEvents } from '../lib/events';
+import BigDate from '../components/BigDate.astro';
+import EventCard from '../components/EventCard.astro';
+import Flow from '../components/Flow.astro';
+import Hero from '../components/Hero.astro';
+import Base from '../layouts/Base.astro';
+import { urls } from '../lib/urls';
+import icon from '../assets/icon.svg';
+import coding from '../assets/coding.png';
+import design from '../assets/design.png';
+import reading from '../assets/reading.png';
+import hub from '../assets/hub.png';
+import laptop from '../assets/hero-bg.jpg';
+import library from '../assets/about-2.jpg';
+import stickers from '../assets/about-3.jpg';
+
+const { next: nextEvent, past } = await getEvents();
+const next = nextEvent?.data;
+const photo = (n: number) => {
+  const e = past.find((e) => e.data.number === n);
+  return e && eventPhoto(e.data);
+};
+const collage = [library, photo(2), stickers, photo(16), photo(11), photo(26), photo(13), photo(5)].filter((p) => !!p);
+const ways = [[coding, 'プログラミング'], [design, 'Webサイト制作'], [reading, '読書']] as const;
+---
+
+<Base>
+  <Hero event={next} />
+
+  <section class="hello">
+    <h2 class="hello-title"><small>＼ 山梨の<b>もくもく会</b>コミュニティ ／</small><span><img src={icon.src} alt="" width="56" height="56" />甲斐国もくもく会</span>です！</h2>
+    <div class="collage">
+      {collage.map((p) => <Image src={p} alt="" widths={[320, 640]} sizes="(min-width: 900px) 33vw, 50vw" />)}
+      <span class="sticker one" aria-hidden="true">MOKU MOKU</span>
+      <span class="sticker two" aria-hidden="true">WAI WAI</span>
+    </div>
+  </section>
+
+  <section class:list={['card', 'what', { wide: !next }]}>
+    <h2>もくもく会って何するの？</h2>
+    <p class="say">みんなでゆる〜く集まり<br />「黙々と」作業や勉強をします</p>
+    <ul class="ways">{ways.map(([img, label]) => <li><Image src={img} alt="" width={400} /><span><b>{label}</b>に</span></li>)}</ul>
+    <div class="merits">
+      <Image src={laptop} alt="" widths={[600, 1200]} sizes="(min-width: 900px) 560px, 100vw" />
+      <ul><li>みんなで集まると集中しやすい！</li><li>勉強・作業の習慣づくりに！</li><li>新しい発見や情報の共有も！</li></ul>
+    </div>
+  </section>
+
+  {next && (
+    <div class="card">
+      <NextAccess event={next}>
+        <div slot="date" class="access-date"><BigDate date={next.date} /><p><a href={urls.event(next.number)}>{next.title}</a><br />{next.start}-{next.end}</p></div>
+      </NextAccess>
+    </div>
+  )}
+
+  <Flow />
+
+  <section id="past" class="card wide">
+    <h2>これまでのもくもく会</h2>
+    <ul id="swipe" class="swipe" tabindex="0" aria-label="これまでの回。横にスクロールできます">
+      {past.map((e) => <li><EventCard event={e.data} /></li>)}
+    </ul>
+    <p class="past-foot"><span class="terms">{terms.map((t) => <a href={urls.term(t.number)}>{t.number}期</a>)}</span><span class="swipe-label" aria-hidden="true">Swipe ▶▶</span><span class="arrows"><button type="button" data-step="-1" aria-controls="swipe" aria-label="新しい回へ">◀</button><button type="button" data-step="1" aria-controls="swipe" aria-label="前の回へ">▶</button></span></p>
+  </section>
+
+  <section class="wide story">
+    <h2>甲斐国もくもく会について</h2>
+    <p class="say"><mark>"山梨のITコミュニティの Hub"</mark> を目指す、<br />コミュニティのためのコミュニティ</p>
+    <div class="about">
+      <div class="prose">
+      <p><strong>甲斐国（かいのくに）もくもく会</strong> は、「もくもく会」形式のイベントを開催している山梨のITコミュニティです。運営は県内の有志エンジニアを中心に行っています。</p>
+      <p>もくもく会の開催を通して県内の学生、IT技術者、Webデザイナーをはじめとする参加者同士の交流の機会を増やし、また他のイベントやコミュニティの情報を共有し、県内のコミュニティ同士を繋ぐことで<em>山梨のITコミュニティ全体が活性化</em>することを活動目的としています。</p>
+      <p><strong>初心者歓迎！分野問わずどなたでも参加可能！</strong><br />プログラミングの書籍を読んで勉強したり、趣味のWebサイトを制作したり、生成AIを試してみたり、自由にご活用ください。</p>
+      <p>また、山梨県内でもくもく会を共同開催いただけるコミュニティ、および活動にご協力いただける個人様や企業様を募集しております。</p>
+      </div>
+      <Image src={hub} alt="甲斐国もくもく会がハブとなり、県内のコミュニティや参加者をつなぐ図" widths={[450, 900]} sizes="(min-width: 900px) 500px, 100vw" />
+    </div>
+    <div class="together">
+      <h3><span class="keep">各地域で、</span><wbr /><span class="keep">みんなでもくもく会を</span><wbr /><span class="keep">しませんか？</span></h3>
+      <p>山梨県内でコミュニティを運営されている方、私たちと遠隔で、一緒にもくもく会を開催しませんか？<br />詳しくは甲斐国もくもく会 運営まで <a href="mailto:info@kainokuni.org">info@kainokuni.org</a></p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // PCではスワイプできないので、矢印ボタンで一覧を送る
+  const list = document.getElementById('swipe')!;
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('.arrows button')];
+  const update = () => {
+    const end = list.scrollWidth - list.clientWidth - 1;
+    for (const b of buttons) b.disabled = b.dataset.step === '1' ? list.scrollLeft >= end : list.scrollLeft <= 0;
+  };
+  for (const b of buttons) b.addEventListener('click', () => list.scrollBy({ left: Number(b.dataset.step) * list.clientWidth * 0.8 }));
+  list.addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  update();
+</script>

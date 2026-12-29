@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import facebook from '../assets/sns-facebook.png';
+import instagram from '../assets/sns-instagram.png';
+import x from '../assets/sns-x.png';
+import { formatDate } from '../lib/date';
+import type { EventData } from '../lib/events';
+
+interface Props {
+  event: EventData;
+}
+const { event: e } = Astro.props;
+const places = [...e.venues.map((v) => v.area), ...(e.online || e.venues.length === 0 ? ['オンライン'] : [])];
+const share = `https://x.com/intent/tweet?${new URLSearchParams({
+  text: `${e.title} (${places.join('/')})`,
+  url: e.connpass,
+  hashtags: '甲斐国もくもく会',
+})}`;
+const map = (q: string) => `https://maps.google.com/maps?${new URLSearchParams({ q, z: '16', hl: 'ja', output: 'embed' })}`;
+---
+
+<section id="access">
+  <h2>{e.venues.length > 0 ? '次回の会場' : '次回の開催'}</h2>
+  <slot name="date"><p>{formatDate(e.date)} {e.start}-{e.end}</p></slot>
+  <p class="sns">
+    {e.facebook && <a href={e.facebook}><Image src={facebook} alt="Facebookのイベントページ" width={32} /></a>}
+    <a href={share}><Image src={x} alt="Xでシェア" width={32} /></a>
+    {e.instagram && <a href={e.instagram}><Image src={instagram} alt="Instagram" width={32} /></a>}
+  </p>
+  {e.venues.map((v) => (
+    <div class="access">
+      <p>
+        <strong>{v.area}会場</strong><br />
+        {v.url ? <a href={v.url}>{v.name}</a> : v.name} {v.room && <span class="keep">{v.room}</span>}
+      </p>
+      <iframe src={map(v.map ?? v.name)} title={`${v.name}の地図`} loading="lazy"></iframe>
+    </div>
+  ))}
+</section>
