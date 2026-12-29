@@ -25,6 +25,8 @@ const photo = (n: number) => {
   return e && eventPhoto(e.data);
 };
 const collage = [library, photo(2), stickers, photo(16), photo(11), photo(26), photo(13), photo(5)].filter((p) => !!p);
+// 狭い画面では、言葉の途中ではなく「/」のあとで折り返す
+const audience = ['ITエンジニア/', 'プログラマー/', 'デザイナー/', 'クリエイター/', '学生 etc.'];
 const ways = [[coding, 'プログラミング'], [design, 'Webサイト制作'], [reading, '読書']] as const;
 ---
 
@@ -33,6 +35,7 @@ const ways = [[coding, 'プログラミング'], [design, 'Webサイト制作'],
 
   <section class="hello">
     <h2 class="hello-title"><small>＼ 山梨の<b>もくもく会</b>コミュニティ ／</small><span><img src={icon.src} alt="" width="56" height="56" />甲斐国もくもく会</span>です！</h2>
+    <p class="audience">for {audience.map((a) => <><span class="keep">{a}</span><wbr /></>)}</p>
     <div class="collage">
       {collage.map((p) => <Image src={p} alt="" widths={[320, 640]} sizes="(min-width: 900px) 33vw, 50vw" />)}
       <span class="sticker one" aria-hidden="true">MOKU MOKU</span>
