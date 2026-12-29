@@ -19,7 +19,6 @@ fee: 無料                      # 省略時は無料
 # note: 終了後に懇親会を予定    # ひとこと補足（省略可）
 noticeImage: ./notice.png      # 告知の画像。省略可。縦横比は自由
 connpass: https://kainokuni.connpass.com/event/411930/
-# survey: https://docs.google.com/forms/...   # 参加者アンケート。フォームを作ったら書く（/q の移動先になる）
 facebook: https://www.facebook.com/events/1405448971551411/   # 省略可
 instagram: https://www.instagram.com/p/Dhfsv0cEg5z/           # 省略可
 ---
