@@ -48,4 +48,6 @@ GitHub Actions の「Deploy to GitHub Pages」を手動で実行します。事�
 
 `www.kainokuni.org` 以外のURLで公開したときは、検索結果に出ないように全ページへ `noindex` が入ります。独自ドメインで公開し直すと自動で外れます。
 
+検索エンジン向けの `/sitemap.xml` は、ビルドのたびに自動で作られます。載るのは `src/lib/urls.ts` にあるページと各回のページで、`/q` などの転送用のURLは載りません。場所は `/robots.txt` で検索エンジンに知らせます。
+
 アクセスの記録にはGoogleアナリティクスを使っています。記録するのは `www.kainokuni.org` で開かれたときだけで、手元で開いたときは記録しません。測定IDは `src/layouts/Base.astro` にあります。
