@@ -4,6 +4,7 @@ import Report from '../../components/Report.astro';
 import TermNav from '../../components/TermNav.astro';
 import { termLabel, terms, type Term } from '../../data/terms';
 import Base from '../../layouts/Base.astro';
+import { dateParts } from '../../lib/date';
 import { getReports } from '../../lib/reports';
 import { urls } from '../../lib/urls';
 
@@ -23,9 +24,16 @@ const older = terms.find((t) => t.number === term.number - 1);
     <h1>{term.number}期 <small>{term.start} - {term.end}</small></h1>
     <TermNav current={term} />
   </div>
-  {term.lookback && (
-    <a class="card wide lookback" href={term.lookback.url}><Image src={term.lookback.cover} alt="" width={320} /><span>{term.number}期 活動ふりかえり資料を見る</span></a>
-  )}
+  <div class="card wide jump">
+    <nav aria-label={`${term.number}期の開催回`}>
+      {reports.map(({ data: r }) => (
+        <a href={urls.report(r)} aria-label={`${dateParts(r.date).day} ${r.title}`}><b>#{r.number}</b>{dateParts(r.date).day}</a>
+      ))}
+    </nav>
+    {term.lookback && (
+      <a class="lookback" href={term.lookback.url}><Image src={term.lookback.cover} alt="" width={320} /><span><span class="keep">{term.number}期</span> <span class="keep">活動ふりかえり</span><span class="keep">資料を見る</span></span></a>
+    )}
+  </div>
   {reports.map((report) => <div class="card wide"><Report report={report} /></div>)}
   {older && <p class="wide more"><a class="cta line" href={urls.term(older.slug)}>{older.number}期を見る</a></p>}
 </Base>

@@ -7,8 +7,19 @@ interface Props {
 const { date } = Astro.props;
 const { year, day, week } = dateParts(date);
 const [m, d] = day.split('.');
+
+// 「2027」の見た目の幅と左端を、下の「01」にそろえる。数字の形は月ごとに違うので、
+// 日付の書体（M PLUS Rounded 1c）の数字0〜9の字幅と左右の余白から計算する（1em = 1000）
+const bold = { advance: 650, left: [31, 93, 62, 62, 0, 78, 31, 62, 31, 31], right: [25, 181, 71, 71, 40, 56, 40, 56, 25, 40] }; // 800
+const regular = { advance: 620, left: [46, 109, 78, 78, 0, 93, 46, 62, 46, 46], right: [41, 213, 73, 73, 41, 73, 41, 57, 41, 41] }; // 400
+const left = (s: string, f: typeof bold) => f.left[Number(s[0])]!;
+const inkWidth = (s: string, f: typeof bold) => f.advance * s.length - left(s, f) - f.right[Number(s.at(-1))]!;
+const y = String(year);
+const size = inkWidth(m!, bold) / inkWidth(y, regular);
+const indent = left(m!, bold) / size - left(y, regular);
+const yearStyle = `font-size: ${size.toFixed(3)}em; margin-left: ${(indent / 1000).toFixed(3)}em`;
 ---
 
 <time class="big-date" datetime={isoDate(date)}>
-  <small>{year}</small><span>{m}.<b>{d}</b></span><i class:list={{ sun: week === '日' }}>{week}</i>
+  <small style={yearStyle}>{year}</small><span>{m}.<b>{d}</b><i class:list={{ sun: week === '日' }}>{week}</i></span>
 </time>

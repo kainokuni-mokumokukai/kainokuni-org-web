@@ -6,6 +6,7 @@ import '@fontsource/roboto/700.css';
 import '@fontsource/noto-sans-jp/400.css';
 import '@fontsource/noto-sans-jp/700.css';
 import '../styles/global.css';
+import { getCollection } from 'astro:content';
 import icon from '../assets/icon.svg';
 import logo from '../assets/logo-white.svg';
 import { path, urls } from '../lib/urls';
@@ -24,6 +25,7 @@ const nav = [
   ['チラシ', urls.flyer],
   ['Discord', urls.discord],
 ];
+const next = (await getCollection('nextEvent'))[0]?.data;
 const here = Astro.url.pathname.replace(/\/?$/, '/');
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -57,7 +59,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <main id="main"><slot /></main>
     <footer class="foot">
       <p class="invite"><b>まずは</b>気軽にのぞきに来てください 😃✨</p>
-      <p class="actions"><a class="cta" href="https://kainokuni.connpass.com/">connpassを見る</a><a class="cta line" href={urls.discord}>Discordに参加する</a></p>
+      <p class="actions">{next ? <a class="cta" href={next.connpass}>次回に申し込む</a> : <a class="cta" href="https://kainokuni.connpass.com/">connpassを見る</a>}<a class="cta line" href={urls.discord}>Discordに参加する</a></p>
       <img src={logo.src} alt="かいのくに もくもく会" width={logo.width} height={logo.height} />
       <small>Copyright © 2024 甲斐国もくもく会. All Rights Reserved.</small>
     </footer>
