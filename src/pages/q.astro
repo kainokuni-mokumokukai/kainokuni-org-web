@@ -1,0 +1,10 @@
+---
+// 開催のときに案内する、参加者アンケートの短いURL。いちばん新しい回のアンケートへ移す
+import Redirect from '../layouts/Redirect.astro';
+import { getEvents } from '../lib/events';
+
+const survey = (await getEvents()).all.find((e) => e.data.survey)?.data.survey;
+if (!survey) throw new Error('survey（参加者アンケート）が書かれた回がありません');
+---
+
+<Redirect to={survey} label="参加者アンケート" />
