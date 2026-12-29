@@ -2,7 +2,6 @@
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import type { Event } from '../lib/events';
-import EventDate from './EventDate.astro';
 
 interface Props {
   event: Event;
@@ -10,44 +9,40 @@ interface Props {
 const { event } = Astro.props;
 const d = event.data;
 const { Content } = await render(event);
+// 最初の2枚は本文の前、残りは本文の後に置く。雰囲気がわかる程度の小ささにとどめ、大きい画像は書き出さない
+const photos = d.photos.map((src, i) => ({ src, alt: `当日の様子 ${i + 1}` }));
+const groups = { before: photos.slice(0, 2), after: photos.slice(2) };
+const widths = [208, 416];
+const sizes = '(min-width: 900px) 208px, 45vw';
 ---
 
-<article class="report">
-  <div>
-    <p><EventDate date={d.date} time={d.start} /> {d.special && <span class="tag">{d.special}</span>}</p>
-    <ul class="venues">
-      {d.venues.map((v) => (
-        <li><strong>{v.area}会場</strong>：{v.name}{v.room && ` ${v.room}`}{v.host && <>（会場運営：<a href={v.host.url}>{v.host.name}</a>）</>}</li>
-      ))}
-    </ul>
-    <div class="prose">
-      {d.status === 'pending' ? <p class="pending">開催レポート準備中</p> : <Content />}
-      {d.talks.length > 0 && (
-        <>
-          <h2>LT登壇者</h2>
-          <ul class="talks">
-            {d.talks.map((t) => (
-              <li><span>{t.speaker} さん</span>{t.title && (t.url ? <a href={t.url}>{t.title}</a> : <span>{t.title}</span>)}</li>
-            ))}
-          </ul>
-        </>
-      )}
-      <p class="links">
-        <a href={d.connpass}>connpassのイベントページ</a>
-      </p>
-    </div>
+<article class="card wide report">
+  <div class="report-main">
+    {groups.before.length > 0 && (
+      <div class="photos">{groups.before.map((p) => <Image {...p} width={416} widths={widths} sizes={sizes} loading="eager" />)}</div>
+    )}
+    <div class="prose">{d.status === 'pending' ? <p class="pending">開催レポート準備中</p> : <Content />}</div>
+    {d.talks.length > 0 && (
+      <div>
+        <h2>LT登壇者</h2>
+        <ul class="talks">
+          {d.talks.map((t) => (
+            <li><b>{t.speaker} さん</b>{t.title && (t.url ? <a href={t.url}>{t.title}</a> : <span>{t.title}</span>)}</li>
+          ))}
+        </ul>
+      </div>
+    )}
+    {groups.after.length > 0 && (
+      <div class="photos">{groups.after.map((p) => <Image {...p} width={416} widths={widths} sizes={sizes} />)}</div>
+    )}
   </div>
-  {(d.slides || d.photos.length > 0) && <div class="media">
+  <aside class="report-side">
     {d.slides && (
       <a class="slides" href={d.slides.url}>
-        <Image src={d.slides.cover} alt="" widths={[180, 360]} sizes="(min-width: 800px) 165px, 33vw" />
-        <span class="button outline">資料を見る</span>
+        <Image src={d.slides.cover} alt="" widths={[272, 544]} sizes="(min-width: 900px) 272px, 45vw" />
+        <span class="button">資料を見る</span>
       </a>
     )}
-    <div class="photos">
-      {d.photos.map((p, i) => (
-        <Image src={p} alt={`${d.title}の様子 ${i + 1}`} widths={[180, 360]} sizes="(min-width: 800px) 165px, 33vw" />
-      ))}
-    </div>
-  </div>}
+    <a class="button" href={d.connpass}>connpassのイベントページ</a>
+  </aside>
 </article>
