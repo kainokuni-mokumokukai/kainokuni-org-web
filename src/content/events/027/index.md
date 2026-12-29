@@ -3,7 +3,7 @@ number: 27
 title: "甲斐国もくもく会 #27"
 date: 2026-05-31
 term: 3
-reportPending: true
+status: pending
 venues:
   - area: "甲府"
     name: "山梨県立図書館 交流ルーム 101"

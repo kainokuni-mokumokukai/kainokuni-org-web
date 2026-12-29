@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import type { EventData } from '../lib/events';
+import BigDate from './BigDate.astro';
+
+interface Props {
+  event: EventData;
+  /** 題名を見出しに出しているページでは true。題名と丸いバッジを省く */
+  plain?: boolean;
+}
+const { event: e, plain = false } = Astro.props;
+const online = e.venues.length === 0 ? 'オンライン開催' : e.online && 'オンライン参加可能';
+const [venue] = e.venues;
+---
+
+{/* 地域は、1会場なら丸いバッジ、複数なら会場ごとのラベルで示す */}
+{!plain && e.venues.length === 1 && <p class="area">{venue!.area}</p>}
+{plain ? (
+  e.noticeImage && <Image class="notice-image" src={e.noticeImage} alt="" widths={[240, 480]} sizes="240px" loading="eager" />
+) : (
+  <div class="notice-title">
+    {e.noticeImage && <Image src={e.noticeImage} alt="" widths={[120, 240]} sizes="96px" loading="eager" />}
+    <div>
+      <h2>次回開催のお知らせ</h2>
+      <p>{e.title}</p>
+      {e.special && <span class="tag">{e.special}</span>}
+    </div>
+  </div>
+)}
+<BigDate date={e.date} />
+<p class="time">{e.start}-{e.end}{e.open && <> (開場 {e.open})</>}</p>
+<ul class="places">
+  {e.venues.map((v) => <li>{(plain || e.venues.length > 1) && <span class="tag">{v.area}</span>} <a href="#access">{v.name}</a>{v.room && <span class="keep"> {v.room}</span>}</li>)}
+</ul>
+<p class="fee">{[`参加費 ${e.fee}`, online].filter(Boolean).join(' / ')}{e.note && <><br />{e.note}</>}</p>
+<a class="cta" href={e.connpass}>申し込みはこちら</a>

@@ -17,14 +17,21 @@ npm run build    # dist/ に出力
 
 | 内容 | 場所 |
 |---|---|
-| 次回案内 | `src/content/next-event/index.yaml`（サムネイルも同じフォルダ。書き方はファイル内のコメント参照） |
-| 開催レポート | `src/content/reports/<3桁の回番号>/index.md`（画像も同じフォルダ） |
-| 「これまでのもくもく会」の写真（人が写っているものがおすすめ） | レポートの `thumbnail`（省略時は `photos` の1枚目） |
+| 次回の告知と開催報告 | `src/content/events/<3桁の回番号>/index.md`（画像も同じフォルダ） |
+| 「これまでのもくもく会」の写真（人が写っているものがおすすめ） | 各回の `thumbnail`（省略時は `photos` の1枚目） |
 | 当日の流れ | `src/data/flow.ts`（Instagramの投稿と同じ内容） |
 | 期の定義 | `src/data/terms.ts` |
 | サイト内URL | `src/lib/urls.ts` と `src/pages/` |
 
-レポートの項目は `src/content.config.ts` で定義しています。本文がまだ無い回は `reportPending: true` にします。
+1回の開催につき1ファイルです。告知から報告まで同じファイルを使い、URLも `/events/<回番号>/` のまま変わりません。`status` で表示が切り替わります。
+
+| 時期 | `status` | 表示 |
+|---|---|---|
+| 開催前 | `next`（1回だけ） | トップと各ページに次回として案内 |
+| 開催後、報告を書くまで | `pending` | 「開催レポート準備中」 |
+| 報告を書いたら | 行を消す | 本文に書いた開催報告 |
+
+`status: next` の回が無いときは「準備中」の表示になります。項目の一覧は `src/content.config.ts` にあります。
 
 ## 公開
 

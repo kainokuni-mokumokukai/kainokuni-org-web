@@ -3,7 +3,7 @@ number: 26
 title: "出張版！甲斐国もくもく会 in 都留市"
 date: 2026-04-26
 term: 3
-special: true
+special: 特別企画
 venues:
   - area: "都留"
     name: "田原交流センター nicot - コミュニティスペース paseo"

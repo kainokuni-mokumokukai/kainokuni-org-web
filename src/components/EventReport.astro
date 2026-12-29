@@ -1,33 +1,30 @@
 ---
 import { Image } from 'astro:assets';
-import { render, type CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
+import type { Event } from '../lib/events';
 import EventDate from './EventDate.astro';
 
 interface Props {
-  report: CollectionEntry<'reports'>;
+  event: Event;
 }
-const { report } = Astro.props;
-const d = report.data;
-const { Content } = await render(report);
+const { event } = Astro.props;
+const d = event.data;
+const { Content } = await render(event);
 ---
 
-<article class="report" id={`event-${d.number}`}>
+<article class="report">
   <div>
-    <header>
-      {d.special && <span class="tag">特別企画</span>}
-      <p class="meta"><EventDate date={d.date} /></p>
-      <h2>{d.title}</h2>
-      <ul class="venues">
-        {d.venues.map((v) => (
-          <li><strong>{v.area}会場</strong>：{v.name}{v.host && <>（会場運営：<a href={v.host.url}>{v.host.name}</a>）</>}</li>
-        ))}
-      </ul>
-    </header>
+    <p><EventDate date={d.date} time={d.start} /> {d.special && <span class="tag">{d.special}</span>}</p>
+    <ul class="venues">
+      {d.venues.map((v) => (
+        <li><strong>{v.area}会場</strong>：{v.name}{v.room && ` ${v.room}`}{v.host && <>（会場運営：<a href={v.host.url}>{v.host.name}</a>）</>}</li>
+      ))}
+    </ul>
     <div class="prose">
-      {d.reportPending ? <p class="pending">開催レポート準備中</p> : <Content />}
+      {d.status === 'pending' ? <p class="pending">開催レポート準備中</p> : <Content />}
       {d.talks.length > 0 && (
         <>
-          <h3>LT登壇者</h3>
+          <h2>LT登壇者</h2>
           <ul class="talks">
             {d.talks.map((t) => (
               <li><span>{t.speaker} さん</span>{t.title && (t.url ? <a href={t.url}>{t.title}</a> : <span>{t.title}</span>)}</li>

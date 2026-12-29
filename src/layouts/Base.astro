@@ -6,7 +6,7 @@ import '@fontsource/roboto/700.css';
 import '@fontsource/noto-sans-jp/400.css';
 import '@fontsource/noto-sans-jp/700.css';
 import '../styles/global.css';
-import { getCollection } from 'astro:content';
+import { getEvents } from '../lib/events';
 import icon from '../assets/icon.svg';
 import logo from '../assets/logo-white.svg';
 import { path, urls } from '../lib/urls';
@@ -14,8 +14,10 @@ import { path, urls } from '../lib/urls';
 interface Props {
   title?: string;
   description?: string;
+  /** 共有されたときに出す画像（1200x630）。省略時は共通の画像 */
+  image?: string;
 }
-const { title, description = '毎月最終日曜日に開催している山梨のもくもく会' } = Astro.props;
+const { title, description = '毎月最終日曜日に開催している山梨のもくもく会', image = path('/og.png') } = Astro.props;
 const siteName = '甲斐国もくもく会';
 const pageTitle = title ? `${title} | ${siteName}` : siteName;
 const nav = [
@@ -25,7 +27,7 @@ const nav = [
   ['チラシ', urls.flyer],
   ['Discord', urls.discord],
 ];
-const next = (await getCollection('nextEvent'))[0]?.data;
+const next = (await getEvents()).next?.data;
 const here = Astro.url.pathname.replace(/\/?$/, '/');
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -46,7 +48,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL(path('/og.png'), Astro.site)} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#e9f2f4" />
   </head>

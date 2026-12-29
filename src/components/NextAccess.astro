@@ -1,13 +1,13 @@
 ---
 import { Image } from 'astro:assets';
-import type { CollectionEntry } from 'astro:content';
 import facebook from '../assets/sns-facebook.png';
 import instagram from '../assets/sns-instagram.png';
 import x from '../assets/sns-x.png';
 import { formatDate } from '../lib/date';
+import type { EventData } from '../lib/events';
 
 interface Props {
-  event: CollectionEntry<'nextEvent'>['data'];
+  event: EventData;
 }
 const { event: e } = Astro.props;
 const places = [...e.venues.map((v) => v.area), ...(e.online || e.venues.length === 0 ? ['オンライン'] : [])];

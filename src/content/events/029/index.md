@@ -3,7 +3,7 @@ number: 29
 title: "甲斐国もくもく会 #29"
 date: 2026-07-26
 term: 3
-reportPending: true
+status: pending
 venues:
   - area: "甲府"
     name: "SHIRO-no-IRO"

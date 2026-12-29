@@ -3,7 +3,7 @@ number: 18
 title: "出張版！甲斐国もくもく会 in 北杜市"
 date: 2025-08-31
 term: 2
-special: true
+special: 特別企画
 venues:
   - area: "清里"
     name: "八ヶ岳コモンズ 普通教室 - 6年生"

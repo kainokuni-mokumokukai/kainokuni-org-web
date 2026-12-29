@@ -1,14 +1,13 @@
 ---
 import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
 import NextAccess from '../components/NextAccess.astro';
 import { terms } from '../data/terms';
-import { formatDate } from '../lib/date';
-import { getReports } from '../lib/reports';
+import { eventPhoto, getEvents } from '../lib/events';
 import BigDate from '../components/BigDate.astro';
+import EventCard from '../components/EventCard.astro';
+import Flow from '../components/Flow.astro';
 import Hero from '../components/Hero.astro';
 import Base from '../layouts/Base.astro';
-import { flow } from '../data/flow';
 import { urls } from '../lib/urls';
 import icon from '../assets/icon.svg';
 import coding from '../assets/coding.png';
@@ -19,11 +18,11 @@ import laptop from '../assets/hero-bg.jpg';
 import library from '../assets/about-2.jpg';
 import stickers from '../assets/about-3.jpg';
 
-const next = (await getCollection('nextEvent'))[0]?.data;
-const reports = await getReports();
+const { next: nextEvent, past } = await getEvents();
+const next = nextEvent?.data;
 const photo = (n: number) => {
-  const r = reports.find((r) => r.data.number === n)?.data;
-  return r && (r.thumbnail ?? r.photos[0]);
+  const e = past.find((e) => e.data.number === n);
+  return e && eventPhoto(e.data);
 };
 const collage = [library, photo(2), stickers, photo(16), photo(11), photo(26), photo(13), photo(5)].filter((p) => !!p);
 const ways = [[coding, 'プログラミング'], [design, 'Webサイト制作'], [reading, '読書']] as const;
@@ -54,27 +53,19 @@ const ways = [[coding, 'プログラミング'], [design, 'Webサイト制作'],
   {next && (
     <div class="card">
       <NextAccess event={next}>
-        <div slot="date" class="access-date"><BigDate date={next.date} /><p>{next.title}<br />{next.start}-{next.end}</p></div>
+        <div slot="date" class="access-date"><BigDate date={next.date} /><p><a href={urls.event(next.number)}>{next.title}</a><br />{next.start}-{next.end}</p></div>
       </NextAccess>
     </div>
   )}
 
-  <section id="flow" class="card wide">
-    <h2>もくもく会 当日の流れ</h2>
-    <ol class="flow">
-      {flow.map(([time, title, text]) => <li><h3><b>{time}</b>{title}</h3><p>{text}</p></li>)}
-    </ol>
-  </section>
+  <Flow />
 
   <section id="past" class="card wide">
     <h2>これまでのもくもく会</h2>
     <ul id="swipe" class="swipe" tabindex="0" aria-label="これまでの回。横にスクロールできます">
-      {reports.map(({ data: r }) => {
-        const p = r.thumbnail ?? r.photos[0] ?? r.slides?.cover;
-        return <li><a href={urls.report(r)}>{p && <Image src={p} alt="" width={320} height={220} fit="cover" />}<b>#{r.number}</b><span>{formatDate(r.date)}</span><span>{r.title}</span></a></li>;
-      })}
+      {past.map((e) => <li><EventCard event={e.data} /></li>)}
     </ul>
-    <p class="past-foot"><span class="terms">{terms.map((t) => <a href={urls.term(t.slug)}>{t.number}期</a>)}</span><span class="swipe-label" aria-hidden="true">Swipe ▶▶</span><span class="arrows"><button type="button" data-step="-1" aria-controls="swipe" aria-label="新しい回へ">◀</button><button type="button" data-step="1" aria-controls="swipe" aria-label="前の回へ">▶</button></span></p>
+    <p class="past-foot"><span class="terms">{terms.map((t) => <a href={urls.term(t.number)}>{t.number}期</a>)}</span><span class="swipe-label" aria-hidden="true">Swipe ▶▶</span><span class="arrows"><button type="button" data-step="-1" aria-controls="swipe" aria-label="新しい回へ">◀</button><button type="button" data-step="1" aria-controls="swipe" aria-label="前の回へ">▶</button></span></p>
   </section>
 
   <section class="wide story">

@@ -136,10 +136,10 @@ main > * { min-width: 0; }
 /* これまで: 横にめくる */
 .swipe { scroll-behavior: smooth; display: flex; gap: var(--s2); margin-inline: calc(-1 * var(--s2)); padding: var(--s1) var(--s2) var(--s2); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--s2); }
 .swipe li { flex: none; width: 10rem; scroll-snap-align: start; }
-.swipe a { display: grid; color: var(--ink); font-size: var(--t1); line-height: 1.5; text-decoration: none; }
-.swipe img { width: 100%; margin-bottom: var(--s1); border-radius: 1rem; }
-.swipe b { color: var(--brand); font-size: var(--t3); line-height: 1.3; }
-.swipe a:hover span:last-child { text-decoration: underline; }
+.event-card { display: grid; color: var(--ink); font-size: var(--t1); line-height: 1.5; text-decoration: none; }
+.event-card img { width: 100%; margin-bottom: var(--s1); border-radius: 1rem; }
+.event-card b { color: var(--brand); font-size: var(--t3); line-height: 1.3; }
+.event-card:hover span:last-child { text-decoration: underline; }
 .past-foot { display: flex; align-items: center; justify-content: space-between; }
 .terms { display: flex; gap: var(--s1); }
 .terms a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s2); border: 2px solid var(--brand); border-radius: 99px; background: #fff; font-weight: 700; text-decoration: none; }
@@ -175,20 +175,15 @@ main > * { min-width: 0; }
 .page-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2); padding: var(--s2) var(--s1); }
 .page-head h1 { color: var(--brand); font: 800 var(--t5)/1.2 var(--round); }
 .page-head small, .term h2 small { font-size: var(--t2); font-weight: 400; }
-/* 期のページの上部。番号を押すとその回へ飛ぶ */
-.jump { display: grid; gap: var(--s3); align-items: center; }
-.jump nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(4.5rem, 1fr)); gap: var(--s1); }
-.jump nav a { padding: var(--s1); border-radius: 1rem; background: var(--pale); color: var(--ink); font-size: var(--t1); line-height: 1.4; text-align: center; text-decoration: none; }
-.jump nav b { display: block; color: var(--brand); font-size: var(--t3); }
-.jump nav a:hover { box-shadow: inset 0 0 0 2px var(--brand); }
 .lookback { display: flex; gap: var(--s2); align-items: center; line-height: 1.6; }
 .lookback img { flex: none; width: 9rem; border-radius: var(--s1); }
 .report { display: grid; gap: var(--s3); align-items: start; scroll-margin-top: var(--s4); }
-.report h2 { width: auto; min-width: 0; margin: 0; padding: 0; background: none; color: var(--brand); font: 700 var(--t3)/1.5 var(--font); text-align: left; }
+.report h2 { width: auto; min-width: 0; margin: var(--s3) 0 0; padding: 0; background: none; color: var(--brand); font: 700 var(--t3)/1.5 var(--font); text-align: left; }
 .event-date { font-weight: 700; line-height: 1.4; }
 .event-date b { font-size: var(--t4); }
 .venues { margin-bottom: var(--s2); font-size: var(--t1); }
 .talks { margin-top: var(--s1); }
+.talks span:first-child { margin-right: var(--s2); }
 .links { display: flex; flex-wrap: wrap; gap: 0 var(--s3); }
 /* 写真は雰囲気が伝わる程度の小ささで添える */
 .media { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s1); align-items: start; }
@@ -199,13 +194,20 @@ main > * { min-width: 0; }
 .slides .button { display: block; margin-top: var(--s1); border: 2px solid; border-radius: 99px; font-size: var(--t1); font-weight: 700; text-align: center; }
 
 .more { width: min(100%, 24rem); margin: var(--s3) auto 0; }
-.term { display: grid; gap: var(--s3); align-items: start; }
-.term-cover img { width: 12rem; border-radius: 1rem; }
-.term .term-cover p { margin-top: var(--s1); }
-.card.term h2 { width: auto; min-width: 0; margin: 0 0 var(--s1); padding: 0; background: none; color: var(--brand); font-size: var(--t4); text-align: left; }
-.event-list a { display: grid; padding-block: var(--s1); border-bottom: 1px solid var(--pale); line-height: 1.6; text-decoration: none; }
-.event-list a:hover span { text-decoration: underline; }
-.event-list time { color: var(--ink); font-size: var(--t1); }
+.term { scroll-margin-top: var(--s2); }
+.term-title { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); align-items: center; justify-content: space-between; margin-bottom: var(--s3); }
+.card.term h2 { width: auto; min-width: 0; margin: 0; padding: 0; background: none; color: var(--brand); font-size: var(--t4); text-align: left; }
+.event-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9rem, 50% - var(--s1)), 1fr)); gap: var(--s3) var(--s2); }
+.next-link { display: flex; flex-wrap: wrap; gap: 0 var(--s2); align-items: center; padding-block: var(--s3); }
+/* 1回ごとのページ */
+.page-head:has(.event-title) { justify-content: start; }
+.page-head .event-title { font-size: var(--t4); word-break: keep-all; overflow-wrap: anywhere; }
+.notice.plain { width: 100%; padding: 0; background: none; }
+.notice-image { width: 15rem; margin-bottom: var(--s1); }
+.pager { display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--s2); align-items: center; padding: var(--s2) var(--s1) 0; font-weight: 700; }
+.pager a { display: inline-flex; align-items: center; min-height: 44px; }
+.pager > :last-child { justify-self: end; }
+.not-found { text-align: center; }
 .calendar, .flyer, #hub-events { display: block; width: 100%; border: 0; border-radius: 1rem; background: var(--pale); }
 .calendar { height: 38rem; }
 #hub-events { min-height: 20rem; }
@@ -241,15 +243,10 @@ main > * { min-width: 0; }
   .area { top: -2rem; }
   .tagline b { font-size: var(--t4); }
   .notice { width: 29rem; padding: var(--s3); }
-  .jump { grid-template-columns: 1fr 20rem; gap: var(--s4); }
-  .jump nav:only-child { grid-column: 1 / -1; }
   .story .prose { padding-inline: 0; }
   .about { grid-template-columns: 1fr 1fr; gap: var(--s4); }
   .actions { grid-template-columns: 1fr 1fr; }
   .swipe { margin-inline: calc(-1 * var(--s4)); padding-inline: var(--s4); scroll-padding-inline: var(--s4); }
   .report { grid-template-columns: 1fr 24rem; gap: var(--s4); }
-  .term { grid-template-columns: 20rem 1fr; gap: var(--s4); }
-  .term-cover img { width: 100%; }
-  .event-list a { grid-template-columns: 8rem 1fr; align-items: baseline; }
 }
 @media (prefers-reduced-motion: reduce) { html, .swipe { scroll-behavior: auto; } }

@@ -3,7 +3,7 @@ number: 14
 title: "甲斐国もくもく会 x 山梨WordPress Meetup 〜春のLT大会〜"
 date: 2025-04-27
 term: 2
-special: true
+special: 特別企画
 venues:
   - area: "甲府"
     name: "山梨県立図書館 交流ルーム 101"
