@@ -14,6 +14,8 @@ const photos = d.photos.map((src, i) => ({ src, alt: `当日の様子 ${i + 1}` 
 const groups = { before: photos.slice(0, 2), after: photos.slice(2) };
 const widths = [208, 416];
 const sizes = '(min-width: 900px) 208px, 45vw';
+// 資料のURLは https://www.docswell.com/s/<ユーザー>/<ID>-<名前>。埋め込みにはIDだけを使う
+const slideId = d.slides?.url.split('/').pop()?.split('-')[0];
 ---
 
 <article class="card wide report">
@@ -38,10 +40,7 @@ const sizes = '(min-width: 900px) 208px, 45vw';
   </div>
   <aside class="report-side">
     {d.slides && (
-      <a class="slides" href={d.slides.url}>
-        <Image src={d.slides.cover} alt="" widths={[272, 544]} sizes="(min-width: 900px) 272px, 45vw" />
-        <span class="button">資料を見る</span>
-      </a>
+      <iframe class="slides" src={`https://www.docswell.com/slide/${slideId}/embed`} title={`${d.title}の資料`} loading="lazy" allowfullscreen></iframe>
     )}
     <a class="button" href={d.connpass}>connpassのイベントページ</a>
   </aside>
