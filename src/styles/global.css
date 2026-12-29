@@ -188,10 +188,12 @@ main > * { min-width: 0; }
 .event-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9rem, 50% - var(--s1)), 1fr)); gap: var(--s3) var(--s2); }
 .next-link { display: flex; flex-wrap: wrap; gap: 0 var(--s2); align-items: center; padding-block: var(--s3); }
 /* 1回ごとのページ */
-.page-head:has(.event-title) { justify-content: start; }
-.page-head .event-title { font-size: var(--t4); word-break: keep-all; overflow-wrap: anywhere; }
+/* 次回の案内は、申し込みボタンがスマホの最初の画面に入る高さにおさめる */
+.page-head:has(.event-title) { justify-content: start; padding-top: 0; }
+.event-title, .page-head .event-title { color: var(--brand); font: 800 var(--t4)/1.2 var(--round); word-break: keep-all; overflow-wrap: anywhere; }
 .event-title small { display: block; font-size: var(--t3); font-weight: inherit; }
-.event-meta { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 0 var(--s3); align-items: baseline; line-height: 1.6; }
+.report header { line-height: 1.6; }
+.report header h1 { margin-bottom: var(--s1); }
 /* 開催報告。写真は、雰囲気がわかる程度の小ささでそろえる */
 .report { display: grid; gap: var(--s4); align-items: start; }
 .report-main { display: grid; gap: var(--s3); min-width: 0; max-width: 40rem; }
@@ -201,13 +203,13 @@ main > * { min-width: 0; }
 .talks { border-top: 1px solid var(--pale); }
 .talks li { padding-block: var(--s1); border-bottom: 1px solid var(--pale); line-height: 1.6; }
 .talks b { display: block; }
-.report-side { display: grid; gap: var(--s2); }
-.report .button { display: grid; place-items: center; min-height: 44px; padding-inline: var(--s2); border: 2px solid var(--brand); border-radius: 99px; color: var(--brand); font-size: var(--t1); font-weight: 700; line-height: 1.4; text-decoration: none; }
+.report-side { display: grid; gap: var(--s1); }
+.report .button { display: grid; place-items: center; width: fit-content; min-height: 44px; padding-inline: var(--s3); border: 2px solid var(--brand); border-radius: 99px; color: var(--brand); font-size: var(--t1); font-weight: 700; line-height: 1.4; text-decoration: none; }
 .report a.button:hover { background: var(--brand); color: #fff; }
 .slides { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--pale); border-radius: var(--s1); background: var(--pale); }
 .notice.plain { width: 100%; padding: 0; background: none; }
-.notice-image { width: 15rem; margin-bottom: var(--s1); }
-.pager { display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--s2); align-items: center; padding: var(--s2) var(--s1) 0; font-weight: 700; }
+.notice-image { width: 10rem; }
+.pager { display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--s2); align-items: center; padding: var(--s1) var(--s1) 0; font-weight: 700; }
 .pager a { display: inline-flex; align-items: center; min-height: 44px; }
 .pager > :last-child { justify-self: end; }
 .not-found { text-align: center; }
@@ -246,11 +248,11 @@ main > * { min-width: 0; }
   .area { top: -2rem; }
   .tagline b { font-size: var(--t4); }
   .notice { width: 29rem; padding: var(--s3); }
+  .notice-image { width: 15rem; margin-bottom: var(--s1); }
   .story .prose { padding-inline: 0; }
   .about { grid-template-columns: 1fr 1fr; gap: var(--s4); }
   .actions { grid-template-columns: 1fr 1fr; }
   .swipe { margin-inline: calc(-1 * var(--s4)); padding-inline: var(--s4); scroll-padding-inline: var(--s4); }
   .report { grid-template-columns: minmax(0, 40rem) minmax(17rem, 1fr); }
-  .photos { grid-template-columns: repeat(3, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { html, .swipe { scroll-behavior: auto; } }

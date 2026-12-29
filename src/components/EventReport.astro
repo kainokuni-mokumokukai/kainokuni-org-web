@@ -2,27 +2,32 @@
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import type { Event } from '../lib/events';
+import EventDate from './EventDate.astro';
 
 interface Props {
   event: Event;
+  /** 題名に番号が無い回に添える番号。"#30" の形 */
+  number?: string;
 }
-const { event } = Astro.props;
+const { event, number } = Astro.props;
 const d = event.data;
 const { Content } = await render(event);
-// 最初の2枚は本文の前、残りは本文の後に置く。雰囲気がわかる程度の小ささにとどめ、大きい画像は書き出さない
-const photos = d.photos.map((src, i) => ({ src, alt: `当日の様子 ${i + 1}` }));
-const groups = { before: photos.slice(0, 2), after: photos.slice(2) };
-const widths = [208, 416];
-const sizes = '(min-width: 900px) 208px, 45vw';
 // 資料のURLは https://www.docswell.com/s/<ユーザー>/<ID>-<名前>。埋め込みにはIDだけを使う
 const slideId = d.slides?.url.split('/').pop()?.split('-')[0];
 ---
 
 <article class="card wide report">
   <div class="report-main">
-    {groups.before.length > 0 && (
-      <div class="photos">{groups.before.map((p) => <Image {...p} width={416} widths={widths} sizes={sizes} loading="eager" />)}</div>
-    )}
+    <header>
+      <h1 class="event-title">{number && <small>{number}</small>}{d.title}</h1>
+      <p><EventDate date={d.date} time={d.start} /> {d.special && <span class="tag">{d.special}</span>}</p>
+      <ul>
+        {d.venues.map((v) => (
+          <li><strong>{v.area}会場</strong>：{v.name}{v.room && ` ${v.room}`}{v.host && <>（会場運営：<a href={v.host.url}>{v.host.name}</a>）</>}</li>
+        ))}
+      </ul>
+    </header>
+    <a class="button" href={d.connpass}>connpassのイベントページ</a>
     <div class="prose">{d.status === 'pending' ? <p class="pending">開催レポート準備中</p> : <Content />}</div>
     {d.talks.length > 0 && (
       <div>
@@ -34,14 +39,18 @@ const slideId = d.slides?.url.split('/').pop()?.split('-')[0];
         </ul>
       </div>
     )}
-    {groups.after.length > 0 && (
-      <div class="photos">{groups.after.map((p) => <Image {...p} width={416} widths={widths} sizes={sizes} />)}</div>
-    )}
   </div>
-  <aside class="report-side">
-    {d.slides && (
-      <iframe class="slides" src={`https://www.docswell.com/slide/${slideId}/embed`} title={`${d.title}の資料`} loading="lazy" allowfullscreen></iframe>
-    )}
-    <a class="button" href={d.connpass}>connpassのイベントページ</a>
-  </aside>
+  {(d.slides || d.photos.length > 0) && (
+    <aside class="report-side">
+      {d.slides && (
+        <iframe class="slides" src={`https://www.docswell.com/slide/${slideId}/embed`} title={`${d.title}の資料`} loading="lazy" allowfullscreen></iframe>
+      )}
+      {/* 写真は、雰囲気がわかる程度の小ささにとどめ、大きい画像は書き出さない */}
+      {d.photos.length > 0 && (
+        <div class="photos">
+          {d.photos.map((src, i) => <Image src={src} alt={`当日の様子 ${i + 1}`} width={400} widths={[200, 400]} sizes="(min-width: 900px) 196px, 45vw" />)}
+        </div>
+      )}
+    </aside>
+  )}
 </article>
