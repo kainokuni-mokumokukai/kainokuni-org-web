@@ -1,7 +1,6 @@
 ---
 import { getImage } from 'astro:assets';
 import { render } from 'astro:content';
-import EventDate from '../../components/EventDate.astro';
 import EventReport from '../../components/EventReport.astro';
 import Flow from '../../components/Flow.astro';
 import NextAccess from '../../components/NextAccess.astro';
@@ -36,34 +35,23 @@ const image = shared && (await getImage({ ...shared, width: 1200, format: 'jpg' 
 ---
 
 <Base title={number ? `${number} ${e.title}` : e.title} description={description} image={image}>
-  <div class="page-head">
-    <h1 class="event-title">{number && <small>{number}</small>}{e.title}</h1>
-    {isNext ? (
-      <span class="tag">{e.special ? `次回・${e.special}` : '次回'}</span>
-    ) : (
-      <div class="event-meta">
-        <p><EventDate date={e.date} time={e.start} /> {e.special && <span class="tag">{e.special}</span>}</p>
-        <ul>
-          {e.venues.map((v) => (
-            <li><strong>{v.area}会場</strong>：{v.name}{v.room && ` ${v.room}`}{v.host && <>（会場運営：<a href={v.host.url}>{v.host.name}</a>）</>}</li>
-          ))}
-        </ul>
-      </div>
-    )}
-  </div>
+  <nav class="wide pager" aria-label="前後の回">
+    {older ? <a href={urls.event(older.data.number)} rel="prev">◀ #{older.data.number}</a> : <span></span>}
+    <a href={urls.events}>開催一覧</a>
+    {newer ? <a href={urls.event(newer.data.number)} rel="next">#{newer.data.number} ▶</a> : <span></span>}
+  </nav>
   {isNext ? (
     <>
+      <div class="page-head">
+        <h1 class="event-title">{number && <small>{number}</small>}{e.title}</h1>
+        <span class="tag">{e.special ? `次回・${e.special}` : '次回'}</span>
+      </div>
       <div class="card"><div class="notice plain"><Notice event={e} plain /></div></div>
       <div class="card"><NextAccess event={e}><Fragment slot="date" /></NextAccess></div>
       {event.body?.trim() && <div class="card wide prose-card"><div class="prose"><Content /></div></div>}
       <Flow />
     </>
   ) : (
-    <EventReport event={event} />
+    <EventReport event={event} number={number} />
   )}
-  <nav class="wide pager" aria-label="前後の回">
-    {older ? <a href={urls.event(older.data.number)} rel="prev">◀ #{older.data.number}</a> : <span></span>}
-    <a href={urls.events}>開催一覧</a>
-    {newer ? <a href={urls.event(newer.data.number)} rel="next">#{newer.data.number} ▶</a> : <span></span>}
-  </nav>
 </Base>
