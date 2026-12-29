@@ -6,7 +6,8 @@ export const path = (p: string) => `${base}${p}`;
 
 export const urls = {
   home: path('/'),
-  next: path('/#next'),
+  flow: path('/#flow'),
+  past: path('/#past'),
   calendar: path('/calendar/'),
   archive: path('/archive/'),
   flyer: path('/flyer/'),

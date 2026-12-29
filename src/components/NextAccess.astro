@@ -21,7 +21,7 @@ const map = (q: string) => `https://maps.google.com/maps?${new URLSearchParams({
 
 <section id="access">
   <h2>{e.venues.length > 0 ? '次回の会場' : '次回の開催'}</h2>
-  <p>{formatDate(e.date)} {e.start}-{e.end}</p>
+  <slot name="date"><p>{formatDate(e.date)} {e.start}-{e.end}</p></slot>
   <p class="sns">
     {e.facebook && <a href={e.facebook}><Image src={facebook} alt="Facebookのイベントページ" width={32} /></a>}
     <a href={share}><Image src={x} alt="Xでシェア" width={32} /></a>

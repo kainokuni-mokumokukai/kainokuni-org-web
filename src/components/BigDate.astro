@@ -1,0 +1,14 @@
+---
+import { dateParts, isoDate } from '../lib/date';
+
+interface Props {
+  date: Date;
+}
+const { date } = Astro.props;
+const { year, day, week } = dateParts(date);
+const [m, d] = day.split('.');
+---
+
+<time class="big-date" datetime={isoDate(date)}>
+  <small>{year}</small><span>{m}.<b>{d}</b></span><i class:list={{ sun: week === '日' }}>{week}</i>
+</time>

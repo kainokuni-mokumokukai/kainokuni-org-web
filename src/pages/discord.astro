@@ -1,18 +1,17 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import PageHeader from '../components/PageHeader.astro';
 import shot from '../assets/discord.png';
 const invite = 'https://discord.gg/RxcaFezRy5';
 ---
 
 <Base title="Discord" description="甲斐国もくもく会 Discord サーバーのご案内">
-  <PageHeader><h1>Discord</h1></PageHeader>
-  <div class="wrap page">
-    <h2>甲斐国もくもく会 Discord サーバー</h2>
+  <div class="page-head"><h1>Discord</h1></div>
+  <div class="card wide discord">
+    <p class="say"><span class="keep">甲斐国もくもく会</span> <span class="keep">Discord サーバー</span></p>
     <p>甲斐国もくもく会では、イベント案内やメンバー同士の交流を行うための Discord サーバーを運営しています。</p>
     <p>本コミュニティに興味をお持ちの方は、下記リンクから Discord にご参加ください。</p>
-    <p><a class="button" href={invite}>Discord に参加する</a></p>
+    <p class="more"><a class="cta" href={invite}>Discord に参加する</a></p>
     <Image class="shot" src={shot} alt="Discord サーバーの画面" widths={[480, 960, 1280]} sizes="(min-width: 1000px) 960px, 100vw" />
   </div>
 </Base>

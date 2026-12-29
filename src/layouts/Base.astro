@@ -1,12 +1,13 @@
 ---
 import '@fontsource/m-plus-rounded-1c/400.css';
-import '@fontsource/m-plus-rounded-1c/700.css';
 import '@fontsource/m-plus-rounded-1c/800.css';
 import '@fontsource/roboto/400.css';
 import '@fontsource/roboto/700.css';
+import '@fontsource/noto-sans-jp/400.css';
+import '@fontsource/noto-sans-jp/700.css';
 import '../styles/global.css';
 import icon from '../assets/icon.svg';
-import logoWhite from '../assets/logo-white.svg';
+import logo from '../assets/logo-white.svg';
 import { path, urls } from '../lib/urls';
 
 interface Props {
@@ -17,11 +18,11 @@ const { title, description = '毎月最終日曜日に開催している山梨�
 const siteName = '甲斐国もくもく会';
 const pageTitle = title ? `${title} | ${siteName}` : siteName;
 const nav = [
-  ['次回のイベント', urls.next, '次回'],
-  ['開催日カレンダー', urls.calendar, 'カレンダー'],
-  ['イベントアーカイブ', urls.archive, 'アーカイブ'],
-  ['案内チラシ', urls.flyer, 'チラシ'],
-  ['Discord', urls.discord, 'Discord'],
+  ['当日の流れ', urls.flow],
+  ['これまで', urls.past],
+  ['カレンダー', urls.calendar],
+  ['チラシ', urls.flyer],
+  ['Discord', urls.discord],
 ];
 const here = Astro.url.pathname.replace(/\/?$/, '/');
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -45,33 +46,20 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(path('/og.png'), Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#990066" />
+    <meta name="theme-color" content="#e9f2f4" />
   </head>
   <body>
     <a class="skip" href="#main">本文へ移動</a>
-    <header class="site-header">
-      <div class="wrap">
-        <a class="brand" href={urls.home}><img src={icon.src} alt="" width="44" height="44" />{siteName}</a>
-        <nav aria-label="メイン">
-          {nav.map(([label, href, short]) => (
-            <a href={href} aria-current={!href.includes('#') && here === href ? 'page' : undefined}>
-              <span class="long">{label}</span><span class="short">{short}</span>
-            </a>
-          ))}
-        </nav>
-      </div>
+    <header class="head">
+      <a class="brand" href={urls.home}><img src={icon.src} alt="" width="44" height="44" />{siteName}</a>
+      <nav aria-label="メイン">{nav.map(([label, href]) => <a href={href} aria-current={here === href ? 'page' : undefined}>{label}</a>)}</nav>
     </header>
     <main id="main"><slot /></main>
-    <footer class="site-footer">
-      <div class="wrap">
-        <img src={logoWhite.src} alt="" width={logoWhite.width} height={logoWhite.height} />
-        <nav aria-label="フッター">
-          <strong>{siteName}</strong>
-          <a href={urls.home}>ホーム</a>
-          {nav.slice(1).map(([label, href]) => <a href={href}>{label}</a>)}
-        </nav>
-      </div>
+    <footer class="foot">
+      <p class="invite"><b>まずは</b>気軽にのぞきに来てください 😃✨</p>
+      <p class="actions"><a class="cta" href="https://kainokuni.connpass.com/">connpassを見る</a><a class="cta line" href={urls.discord}>Discordに参加する</a></p>
+      <img src={logo.src} alt="かいのくに もくもく会" width={logo.width} height={logo.height} />
+      <small>Copyright © 2024 甲斐国もくもく会. All Rights Reserved.</small>
     </footer>
-    <p class="copyright">Copyright © 2024 甲斐国もくもく会. All Rights Reserved.</p>
   </body>
 </html>
