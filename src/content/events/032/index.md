@@ -11,6 +11,11 @@ connpass: https://kainokuni.connpass.com/event/402019/
 slides:
   url: https://www.docswell.com/s/kainokuni_org/ZGNR9L-20261025
   cover: ./slides.jpg
+photos:
+  - ./photo-1.jpg
+  - ./photo-2.jpg
+  - ./photo-3.jpg
+  - ./photo-4.jpg
 ---
 
 32回目となる甲斐国もくもく会を、出張版として身延町の[身延山久遠寺](https://www.kuonji.jp/)で開催しました。峡南地域での開催は、今回が初めてです。
