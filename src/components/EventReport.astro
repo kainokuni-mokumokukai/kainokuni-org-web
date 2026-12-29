@@ -37,7 +37,7 @@ const { Content } = await render(event);
       </p>
     </div>
   </div>
-  <div class="media">
+  {(d.slides || d.photos.length > 0) && <div class="media">
     {d.slides && (
       <a class="slides" href={d.slides.url}>
         <Image src={d.slides.cover} alt="" widths={[180, 360]} sizes="(min-width: 800px) 165px, 33vw" />
@@ -49,5 +49,5 @@ const { Content } = await render(event);
         <Image src={p} alt={`${d.title}の様子 ${i + 1}`} widths={[180, 360]} sizes="(min-width: 800px) 165px, 33vw" />
       ))}
     </div>
-  </div>
+  </div>}
 </article>

@@ -138,6 +138,8 @@ main > * { min-width: 0; }
 .swipe li { flex: none; width: 10rem; scroll-snap-align: start; }
 .event-card { display: grid; color: var(--ink); font-size: var(--t1); line-height: 1.5; text-decoration: none; }
 .event-card img { width: 100%; margin-bottom: var(--s1); border-radius: 1rem; }
+/* 写真がまだない回 */
+.event-card .no-photo { aspect-ratio: 320 / 220; height: auto; padding: var(--s3); background: var(--pale); object-fit: contain; opacity: 0.5; }
 .event-card b { color: var(--brand); font-size: var(--t3); line-height: 1.3; }
 .event-card:hover span:last-child { text-decoration: underline; }
 .past-foot { display: flex; align-items: center; justify-content: space-between; }
