@@ -21,12 +21,10 @@ if (!id) stop('次回の告知がまだありません。回番号を入れる�
 if (!existsSync(fileOf(id))) stop(`#${Number(id)} のファイルがまだありません`);
 const number = Number(id);
 
-// 前の回のフォームを貼る間違いを防ぐ。題名に番号が無いフォームは、そのまま受け付ける
+// 開けないフォームを公開しないように、書き込む前に確かめる
 const res = await fetch(url, { signal: AbortSignal.timeout(30_000) }).catch(() => null);
 if (!res?.ok) stop(`フォームを開けませんでした（${res?.status ?? '接続できません'}）。URLと、誰でも回答できる設定かを確認してください`);
 const title = (await res.text()).match(/<title>([^<]*)/)?.[1] ?? '';
-const found = title.match(/#(\d+)/)?.[1];
-if (found && Number(found) !== number) stop(`フォームの題名が「${title}」です。#${number} のフォームか確認してください`);
 
 const file = fileOf(id);
 const text = readFileSync(file, 'utf8');
