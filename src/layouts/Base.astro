@@ -1,0 +1,77 @@
+---
+import '@fontsource/m-plus-rounded-1c/400.css';
+import '@fontsource/m-plus-rounded-1c/700.css';
+import '@fontsource/m-plus-rounded-1c/800.css';
+import '@fontsource/roboto/400.css';
+import '@fontsource/roboto/700.css';
+import '../styles/global.css';
+import icon from '../assets/icon.svg';
+import logoWhite from '../assets/logo-white.svg';
+import { path, urls } from '../lib/urls';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = '毎月最終日曜日に開催している山梨のもくもく会' } = Astro.props;
+const siteName = '甲斐国もくもく会';
+const pageTitle = title ? `${title} | ${siteName}` : siteName;
+const nav = [
+  ['次回のイベント', urls.next, '次回'],
+  ['開催日カレンダー', urls.calendar, 'カレンダー'],
+  ['イベントアーカイブ', urls.archive, 'アーカイブ'],
+  ['案内チラシ', urls.flyer, 'チラシ'],
+  ['Discord', urls.discord, 'Discord'],
+];
+const here = Astro.url.pathname.replace(/\/?$/, '/');
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={icon.src} />
+    <link rel="icon" type="image/png" sizes="512x512" href={path('/icon.png')} />
+    <link rel="apple-touch-icon" href={path('/icon.png')} />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(path('/og.png'), Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#990066" />
+  </head>
+  <body>
+    <a class="skip" href="#main">本文へ移動</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href={urls.home}><img src={icon.src} alt="" width="44" height="44" />{siteName}</a>
+        <nav aria-label="メイン">
+          {nav.map(([label, href, short]) => (
+            <a href={href} aria-current={!href.includes('#') && here === href ? 'page' : undefined}>
+              <span class="long">{label}</span><span class="short">{short}</span>
+            </a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <img src={logoWhite.src} alt="" width={logoWhite.width} height={logoWhite.height} />
+        <nav aria-label="フッター">
+          <strong>{siteName}</strong>
+          <a href={urls.home}>ホーム</a>
+          {nav.slice(1).map(([label, href]) => <a href={href}>{label}</a>)}
+        </nav>
+      </div>
+    </footer>
+    <p class="copyright">Copyright © 2024 甲斐国もくもく会. All Rights Reserved.</p>
+  </body>
+</html>

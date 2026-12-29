@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import banner from '../../assets/banner-archive.jpg';
+import TermLabel from '../../components/TermLabel.astro';
+import { terms } from '../../data/terms';
+import { formatDate, isoDate } from '../../lib/date';
+import { getReports } from '../../lib/reports';
+import { urls } from '../../lib/urls';
+const reports = await getReports();
+---
+
+<Base title="イベントアーカイブ" description="過去に開催された甲斐国もくもく会のイベント情報">
+  <PageHeader image={banner}>
+    <h1>イベントアーカイブ</h1>
+    <p>過去に開催されたイベント情報をこちらにまとめています。</p>
+  </PageHeader>
+  <div class="wrap page">
+    {terms.map((t) => (
+      <section class="term">
+        <Image src={t.cover} alt="" widths={[320, 640]} sizes="(min-width: 800px) 320px, 192px" />
+        <div>
+          <h2><a href={urls.term(t.slug)}><TermLabel term={t} /></a></h2>
+          {t.lookback && <p><a href={t.lookback.url}>活動ふりかえり資料を見る</a></p>}
+          <ul class="event-list">
+            {reports.filter((r) => r.data.term === t.number).reverse().map((r) => (
+              <li>
+                <time datetime={isoDate(r.data.date)}>{formatDate(r.data.date)}</time>
+                <a href={urls.report(r.data)}>{r.data.title}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ))}
+  </div>
+</Base>

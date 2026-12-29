@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+const flyer = 'https://www.canva.com/design/DAGQJyvVuAw/trWejJkwGZkcKSmKxbuaNQ/view';
+---
+
+<Base title="案内チラシ" description="甲斐国もくもく会の案内チラシ">
+  <PageHeader><h1>案内チラシ</h1></PageHeader>
+  <div class="wrap page">
+    <iframe class="flyer" src={`${flyer}?embed`} title="甲斐国もくもく会 A4チラシ" loading="lazy" allowfullscreen></iframe>
+    <p><a class="button outline" href={flyer}>Canvaでチラシを開く</a></p>
+  </div>
+</Base>

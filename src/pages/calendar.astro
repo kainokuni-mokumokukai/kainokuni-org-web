@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+const id = 'c_e758a0abf298043a27296b3eef7567de8a1b43dbb4853434e924f0e17ba77548@group.calendar.google.com';
+const embed = `https://calendar.google.com/calendar/embed?${new URLSearchParams({ src: id, ctz: 'Asia/Tokyo', hl: 'ja', color: '#990066' })}`;
+const add = `https://calendar.google.com/calendar/?${new URLSearchParams({ cid: id })}`;
+---
+
+<Base title="開催日カレンダー" description="甲斐国もくもく会の開催日カレンダー">
+  <PageHeader><h1>開催日カレンダー</h1></PageHeader>
+  <div class="wrap page">
+    <iframe class="calendar" src={embed} title="開催日カレンダー" loading="lazy"></iframe>
+    <p><a class="button" href={add}>Google カレンダーに追加</a></p>
+    <h2>イベント情報</h2>
+    <iframe
+      id="hub-events"
+      src="https://hub.yamanashi.dev/widget/groups/kainokuni/events?limit=5"
+      title="甲斐国もくもく会 イベント情報"></iframe>
+  </div>
+</Base>
+
+<script>
+  const frame = document.querySelector<HTMLIFrameElement>('#hub-events');
+  window.addEventListener('message', (e) => {
+    if (!frame || e.source !== frame.contentWindow || e.data?.type !== 'yamanashi-hub:widget-resize') return;
+    const h = e.data.height;
+    if (typeof h === 'number' && Number.isFinite(h) && h >= 0) frame.style.height = `${h}px`;
+  });
+</script>

@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Report from '../../components/Report.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { termLabel, terms, type Term } from '../../data/terms';
+import { getReports } from '../../lib/reports';
+import { urls } from '../../lib/urls';
+
+export function getStaticPaths() {
+  return terms.map((term) => ({ params: { term: term.slug }, props: { term } }));
+}
+interface Props {
+  term: Term;
+}
+const { term } = Astro.props;
+const month = (s: string) => s.replace(/^(\d+)\.0?(\d+)$/, '$1年$2月');
+const reports = (await getReports()).filter((r) => r.data.term === term.number);
+const older = terms.find((t) => t.number === term.number - 1);
+---
+
+<Base title={termLabel(term)} description={`甲斐国もくもく会 ${term.number}期に開催されたイベント情報`}>
+  <PageHeader image={term.banner}>
+    <h1><a href={urls.archive}>イベントアーカイブ</a> / <b>{term.number}期</b></h1>
+    <p><strong>{month(term.start)}〜{month(term.end)}</strong>に開催されたイベント情報</p>
+  </PageHeader>
+  <div class="wrap page">
+    {term.lookback && (
+      <a class="lookback" href={term.lookback.url}>
+        <Image src={term.lookback.cover} alt="" widths={[320, 640]} sizes="320px" />
+        <span>{term.number}期 活動ふりかえり資料を見る</span>
+      </a>
+    )}
+    {reports.map((report) => <Report report={report} />)}
+    {older && <p><a class="button outline" href={urls.term(older.slug)}>{termLabel(older)}を見る</a></p>}
+  </div>
+</Base>

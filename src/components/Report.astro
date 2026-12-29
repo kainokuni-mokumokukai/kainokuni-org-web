@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import { render, type CollectionEntry } from 'astro:content';
+import EventDate from './EventDate.astro';
+
+interface Props {
+  report: CollectionEntry<'reports'>;
+}
+const { report } = Astro.props;
+const d = report.data;
+const { Content } = await render(report);
+---
+
+<article class="report" id={`event-${d.number}`}>
+  <div>
+    <header>
+      {d.special && <span class="tag">特別企画</span>}
+      <p class="meta"><EventDate date={d.date} /></p>
+      <h2>{d.title}</h2>
+      <ul class="venues">
+        {d.venues.map((v) => (
+          <li><strong>{v.area}会場</strong>：{v.name}{v.host && <>（会場運営：<a href={v.host.url}>{v.host.name}</a>）</>}</li>
+        ))}
+      </ul>
+    </header>
+    <div class="prose">
+      {d.reportPending ? <p class="pending">開催レポート準備中</p> : <Content />}
+      {d.talks.length > 0 && (
+        <>
+          <h3>LT登壇者</h3>
+          <ul class="talks">
+            {d.talks.map((t) => (
+              <li><span>{t.speaker} さん</span>{t.title && (t.url ? <a href={t.url}>{t.title}</a> : <span>{t.title}</span>)}</li>
+            ))}
+          </ul>
+        </>
+      )}
+      <p class="links">
+        <a href={d.connpass}>connpassのイベントページ</a>
+      </p>
+    </div>
+  </div>
+  <div class="media">
+    {d.slides && (
+      <a class="slides" href={d.slides.url}>
+        <Image src={d.slides.cover} alt="" widths={[180, 360]} sizes="(min-width: 800px) 165px, 33vw" />
+        <span class="button outline">資料を見る</span>
+      </a>
+    )}
+    <div class="photos">
+      {d.photos.map((p, i) => (
+        <Image src={p} alt={`${d.title}の様子 ${i + 1}`} widths={[180, 360]} sizes="(min-width: 800px) 165px, 33vw" />
+      ))}
+    </div>
+  </div>
+</article>
