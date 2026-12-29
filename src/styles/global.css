@@ -94,6 +94,7 @@ main > * { min-width: 0; }
 .hello-title small { display: block; color: var(--teal); font-size: var(--t2); font-weight: 400; }
 .hello-title span { margin-right: var(--s1); font-size: var(--t4); white-space: nowrap; }
 .hello-title img { display: inline-block; width: 2.5rem; vertical-align: calc(0.36em - 1.25rem); /* 文字の中央にそろえる */ }
+.audience { margin: calc(-1 * var(--s2)) var(--s2) var(--s3); line-height: 1.6; text-align: center; }
 .collage { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--s1); }
 .collage img { width: 100%; height: clamp(6.5rem, 14vw, 11rem); object-fit: cover; grid-column: span 4; }
 .collage img:nth-of-type(2), .collage img:nth-of-type(7) { grid-column: span 5; }
