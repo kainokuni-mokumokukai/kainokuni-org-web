@@ -47,3 +47,5 @@ Claude Codeで「#34の報告を作って」と頼むと、`.claude/skills/event
 GitHub Actions の「Deploy to GitHub Pages」を手動で実行します。事前にリポジトリ設定の Pages で Source を「GitHub Actions」にしてください。
 
 `www.kainokuni.org` 以外のURLで公開したときは、検索結果に出ないように全ページへ `noindex` が入ります。独自ドメインで公開し直すと自動で外れます。
+
+アクセスの記録にはGoogleアナリティクスを使っています。記録するのは `www.kainokuni.org` で開かれたときだけで、手元で開いたときは記録しません。測定IDは `src/layouts/Base.astro` にあります。

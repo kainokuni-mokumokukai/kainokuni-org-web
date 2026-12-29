@@ -32,6 +32,8 @@ const here = Astro.url.pathname.replace(/\/?$/, '/');
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // 試験公開など、本番のドメイン以外に置いたときは検索結果に出さない
 const isProduction = Astro.site?.hostname === 'www.kainokuni.org';
+// Googleアナリティクスの測定ID。前のサイトから引き継いだもの
+const analyticsId = 'G-EV6VXDS2TZ';
 ---
 
 <!doctype html>
@@ -54,6 +56,21 @@ const isProduction = Astro.site?.hostname === 'www.kainokuni.org';
     <meta property="og:image" content={new URL(image, Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#e9f2f4" />
+    {isProduction && (
+      <script is:inline define:vars={{ id: analyticsId }}>
+        // 手元で開いたときなど、本番のURL以外では記録しない
+        if (location.hostname === 'www.kainokuni.org') {
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () { window.dataLayer.push(arguments); };
+          window.gtag('js', new Date());
+          window.gtag('config', id);
+          const tag = document.createElement('script');
+          tag.async = true;
+          tag.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
+          document.head.append(tag);
+        }
+      </script>
+    )}
   </head>
   <body>
     <a class="skip" href="#main">本文へ移動</a>
@@ -66,6 +83,7 @@ const isProduction = Astro.site?.hostname === 'www.kainokuni.org';
       <p class="invite"><b>まずは</b>気軽にのぞきに来てください 😃✨</p>
       <p class="actions">{next ? <a class="cta" href={next.connpass}>次回に申し込む</a> : <a class="cta" href="https://kainokuni.connpass.com/">connpassを見る</a>}<a class="cta line" href={urls.discord}>Discordに参加する</a></p>
       <img src={logo.src} alt="かいのくに もくもく会" width={logo.width} height={logo.height} />
+      <small>アクセス状況を知るため、Cookieを使うGoogleアナリティクスを利用しています（<a href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleによるデータの使用</a>）</small>
       <small>Copyright © 2024 甲斐国もくもく会. All Rights Reserved.</small>
     </footer>
   </body>
