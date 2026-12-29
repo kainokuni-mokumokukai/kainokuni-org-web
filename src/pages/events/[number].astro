@@ -8,7 +8,7 @@ import NextAccess from '../../components/NextAccess.astro';
 import Notice from '../../components/Notice.astro';
 import Base from '../../layouts/Base.astro';
 import { formatDate } from '../../lib/date';
-import { eventPhoto, getEvents, type Event } from '../../lib/events';
+import { getEvents, type Event } from '../../lib/events';
 import { urls } from '../../lib/urls';
 
 export async function getStaticPaths() {
@@ -28,8 +28,11 @@ const number = new RegExp(`#${e.number}(?!\\d)`).test(e.title) ? undefined : `#$
 const { Content } = await render(event);
 const place = e.venues.map((v) => `${v.area}会場：${v.name}`).join('、') || 'オンライン開催';
 const description = `${formatDate(e.date)} ${place}。${isNext ? '参加者を募集しています。' : e.status === 'pending' ? '開催の記録です。' : '開催報告です。'}`;
-const cover = isNext ? e.noticeImage : eventPhoto(e);
-const image = cover && (await getImage({ src: cover, width: 1200, height: 630, fit: 'cover', format: 'jpg' })).src;
+// 共有したときに出る画像。写真は大きく見せたくないので使わず、資料の表紙を切らずに使う。無ければサイト共通の画像になる
+const shared = isNext
+  ? e.noticeImage && { src: e.noticeImage, height: 630, fit: 'cover' }
+  : e.slides && { src: e.slides.cover };
+const image = shared && (await getImage({ ...shared, width: 1200, format: 'jpg' })).src;
 ---
 
 <Base title={number ? `${number} ${e.title}` : e.title} description={description} image={image}>
