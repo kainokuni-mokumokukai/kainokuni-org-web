@@ -15,6 +15,7 @@ photos:
   - ./photo-2.jpg
   - ./photo-3.jpg
   - ./photo-4.jpg
+thumbnail: ./photo-2.jpg
 ---
 
 17回目となる甲斐国もくもく会を、山梨県立図書館にて開催しました。今回は2名の初参加者を含む、計11名の方にご参加いただきました。

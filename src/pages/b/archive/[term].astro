@@ -1,0 +1,64 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import { terms, type Term } from '../../../data/terms';
+import { formatDate, isoDate } from '../../../lib/date';
+import { getReports } from '../../../lib/reports';
+import Layout from '../../../variants/b/Layout.astro';
+import { bUrls as urls } from '../../../variants/b/urls';
+
+export function getStaticPaths() {
+  return terms.map((term) => ({ params: { term: term.slug }, props: { term } }));
+}
+interface Props {
+  term: Term;
+}
+const { term } = Astro.props;
+const reports = await Promise.all(
+  (await getReports()).filter((r) => r.data.term === term.number).map(async (r) => ({ d: r.data, Content: (await render(r)).Content })),
+);
+---
+
+<Layout title={`${term.number}期 イベントアーカイブ`}>
+  <div class="term-head">
+    <h1>{term.number}期<small>{term.start} - {term.end}</small></h1>
+    <nav aria-label="期の切り替え">
+      {terms.map((t) => <a href={urls.term(t.slug)} aria-current={t === term ? 'page' : undefined}>{t.number}期</a>)}
+    </nav>
+  </div>
+  {term.lookback && (
+    <a class="lookback" href={term.lookback.url}>
+      <Image src={term.lookback.cover} alt="" width={320} />
+      <span>{term.number}期 活動ふりかえり資料を見る</span>
+    </a>
+  )}
+  {reports.map(({ d, Content }) => (
+    <article class="log" id={`event-${d.number}`}>
+      <p class="log-no" aria-hidden="true">{d.number}</p>
+      <div class="log-text">
+        <p class="log-date"><time datetime={isoDate(d.date)}>{formatDate(d.date)}</time>{d.special && <span class="tag">特別企画</span>}</p>
+        <h2>{d.title}</h2>
+        <ul class="log-venues">
+          {d.venues.map((v) => <li>{v.area}会場：{v.name}{v.host && <>（会場運営：<a href={v.host.url}>{v.host.name}</a>）</>}</li>)}
+        </ul>
+        {d.reportPending ? <p>開催レポート準備中</p> : <Content />}
+        {d.talks.length > 0 && (
+          <>
+            <h3>LT登壇者</h3>
+            <ul class="talks">
+              {d.talks.map((t) => <li><strong>{t.speaker} さん</strong> {t.title && (t.url ? <a href={t.url}>{t.title}</a> : t.title)}</li>)}
+            </ul>
+          </>
+        )}
+        <p class="log-links">
+          {d.slides && <a href={d.slides.url}>資料を見る</a>}
+          <a href={d.connpass}>connpassのイベントページ</a>
+        </p>
+      </div>
+      <div class="log-photos">
+        {d.slides && <Image src={d.slides.cover} alt="" widths={[180, 360]} sizes="(min-width: 900px) 170px, 33vw" />}
+        {d.photos.map((p, i) => <Image src={p} alt={`${d.title}の様子 ${i + 1}`} widths={[180, 360]} sizes="(min-width: 900px) 170px, 33vw" />)}
+      </div>
+    </article>
+  ))}
+</Layout>

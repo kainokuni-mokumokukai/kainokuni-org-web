@@ -23,6 +23,7 @@ talks:
   - speaker: "haruyosh"
   - speaker: "t2hnd"
   - speaker: "yuto_292002"
+thumbnail: ./photo-4.jpg
 ---
 
 26回目の甲斐国もくもく会は、出張版として都留市の「[田原交流センター nicot](https://nicot.site/)」にて開催しました。甲府以外での開催は、前回の北杜市に続き2回目となります。

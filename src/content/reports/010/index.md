@@ -13,6 +13,7 @@ slides:
 photos:
   - ./photo-1.jpg
   - ./photo-2.jpg
+thumbnail: ./photo-2.jpg
 ---
 
 会場の施設が年末年始休館となる前日に、もくもく会を開催しました。

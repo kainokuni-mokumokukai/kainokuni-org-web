@@ -18,6 +18,7 @@ slides:
 photos:
   - ./photo-1.jpg
   - ./photo-2.jpg
+thumbnail: ./photo-2.jpg
 ---
 
 甲府・忍野の2会場で中継しながらもくもく会を開催しました。

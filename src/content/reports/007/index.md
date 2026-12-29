@@ -13,6 +13,7 @@ slides:
 photos:
   - ./photo-1.jpg
   - ./photo-2.jpg
+thumbnail: ./photo-2.jpg
 ---
 
 イベントの[チラシ](../../flyer/)を配布して初めての開催となりました。

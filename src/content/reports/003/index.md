@@ -18,6 +18,7 @@ slides:
 photos:
   - ./photo-1.jpg
   - ./photo-2.jpg
+thumbnail: ./photo-2.jpg
 ---
 
 甲府会場では、同日に県立図書館にてプログラミングのお祭りである [スクラッチディ2024 in 山梨](https://scratch.itolab.com/) が開催され、もくもく作業の合間の休憩で上記イベントに参加し、甲斐国もくもく会の紹介も行いました。

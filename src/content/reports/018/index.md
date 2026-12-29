@@ -28,6 +28,7 @@ talks:
     url: https://speakerdeck.com/anatofuz/decknosusume
   - speaker: "ガナ"
     title: "ガナ流！自称ネタマシーンの絶対参考にならないネタの作り方"
+thumbnail: ./photo-2.jpg
 ---
 
 第18回となる甲斐国もくもく会を、初めての出張版として北杜市・清里で開催しました。会場は、廃校となった旧北杜市立高根清里小学校を活用した「[八ヶ岳コモンズ](https://mt8commons.com/)」の教室です。

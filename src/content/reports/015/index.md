@@ -15,6 +15,7 @@ photos:
   - ./photo-2.jpg
   - ./photo-3.jpg
   - ./photo-4.jpg
+thumbnail: ./photo-3.jpg
 ---
 
 （スクラッチディ2025 in 山梨：山梨県立図書館 イベントスペース東面）

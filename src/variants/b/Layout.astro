@@ -1,0 +1,44 @@
+---
+import '@fontsource/roboto/300.css';
+import '@fontsource/roboto/400.css';
+import '@fontsource/roboto/700.css';
+import '@fontsource/noto-sans-jp/300.css';
+import '@fontsource/noto-sans-jp/400.css';
+import '@fontsource/noto-sans-jp/700.css';
+import './b.css';
+import icon from '../../assets/icon.svg';
+import logo from '../../assets/logo-white.svg';
+import { bUrls as urls, nav } from './urls';
+
+interface Props {
+  title?: string;
+}
+const { title } = Astro.props;
+const siteName = '甲斐国もくもく会';
+const Brand = title ? 'p' : 'h1';
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{title ? `${title} | ${siteName}` : siteName}</title>
+    <link rel="icon" type="image/svg+xml" href={icon.src} />
+    <meta name="theme-color" content="#ffffff" />
+  </head>
+  <body class={title ? 'sub' : 'top'}>
+    <a class="skip" href="#main">本文へ移動</a>
+    <header class="head">
+      <Brand class="brand"><a href={urls.home}><img src={icon.src} alt="" width="48" height="48" /><span><span>甲斐国</span><span>もくもく会</span></span></a></Brand>
+      <nav aria-label="メイン">{nav.map(([label, href]) => <a href={href}>{label}</a>)}</nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="foot">
+      <img src={logo.src} alt="" width={logo.width} height={logo.height} />
+      <nav aria-label="フッター">{nav.map(([label, href]) => <a href={href}>{label}</a>)}</nav>
+      <small>Copyright © 2024 甲斐国もくもく会. All Rights Reserved.</small>
+    </footer>
+  </body>
+</html>

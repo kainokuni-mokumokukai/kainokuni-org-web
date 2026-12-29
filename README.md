@@ -19,7 +19,7 @@ npm run build    # dist/ に出力
 |---|---|
 | 次回案内 | `src/content/next-event/index.yaml`（サムネイルも同じフォルダ。書き方はファイル内のコメント参照） |
 | 開催レポート | `src/content/reports/<3桁の回番号>/index.md`（画像も同じフォルダ） |
-| トップの写真 | レポートの `thumbnail`（省略時は `photos` の1枚目） |
+| トップの写真（人が写っているものがおすすめ） | レポートの `thumbnail`（省略時は `photos` の1枚目） |
 | 期の定義 | `src/data/terms.ts` |
 | サイト内URL | `src/lib/urls.ts` と `src/pages/` |
 

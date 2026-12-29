@@ -13,6 +13,7 @@ slides:
 photos:
   - ./photo-1.jpg
   - ./photo-2.jpg
+thumbnail: ./photo-2.jpg
 ---
 
 21回目となる甲斐国もくもく会を、やまなし地域づくり交流センターで開催しました。

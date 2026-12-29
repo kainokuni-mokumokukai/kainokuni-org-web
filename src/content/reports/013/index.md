@@ -13,6 +13,7 @@ slides:
 photos:
   - ./photo-1.jpg
   - ./photo-2.jpg
+thumbnail: ./photo-2.jpg
 ---
 
 2期目最初の甲斐国もくもく会は、[株式会社シグナイト様](https://signite.jp/)より会場をご提供いただき、甲府のコミュニティスペース [SHIRO-no-IRO](https://shironoiro.jp/) で開催しました。居心地の良い会場で、リラックスした雰囲気で個人作業を進めることができました。

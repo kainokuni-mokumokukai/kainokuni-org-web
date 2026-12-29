@@ -13,6 +13,7 @@ slides:
 photos:
   - ./photo-1.jpg
   - ./photo-2.jpg
+thumbnail: ./photo-2.jpg
 ---
 
 甲府会場とオンライン会場を[Discord](../../discord/)で繋ぎ、もくもく会を実施しました。

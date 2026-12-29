@@ -13,6 +13,7 @@ slides:
 photos:
   - ./photo-1.jpg
   - ./photo-2.jpg
+thumbnail: ./photo-2.jpg
 ---
 
 第24回となる甲斐国もくもく会を山梨県立図書館 交流ルームで開催しました。

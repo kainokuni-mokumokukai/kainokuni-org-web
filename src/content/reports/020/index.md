@@ -15,6 +15,7 @@ photos:
   - ./photo-2.jpg
   - ./photo-3.jpg
   - ./photo-4.jpg
+thumbnail: ./photo-4.jpg
 ---
 
 20回目の甲斐国もくもく会を開催しました。

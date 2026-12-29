@@ -13,6 +13,7 @@ slides:
 photos:
   - ./photo-1.jpg
   - ./photo-2.jpg
+thumbnail: ./photo-2.jpg
 ---
 
 山梨県立図書館 交流ルームで初回の甲斐国もくもく会を開催しました。

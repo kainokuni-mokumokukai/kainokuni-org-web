@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import room from '../../assets/banner-archive.jpg';
+import { dateParts, isoDate } from '../../lib/date';
+import { bUrls as urls, nav } from './urls';
+
+interface Props {
+  /** 次回が未定のときは undefined */
+  event?: CollectionEntry<'nextEvent'>['data'];
+}
+const { event: e } = Astro.props;
+const date = e && dateParts(e.date);
+const online = e && (e.venues.length === 0 ? 'オンライン開催' : e.online && 'オンライン参加可能');
+---
+
+<section id="next" class="hero">
+  <div class="hero-when">
+    {e && date ? (
+      <>
+        <div class="hero-title">
+          {e.thumbnail && <Image src={e.thumbnail} alt="" widths={[150, 300]} sizes="140px" loading="eager" />}
+          <div>
+            <h2>次回<span class="wide">のもくもく会</span></h2>
+            <p>{e.title}</p>
+            {e.special && <span class="tag">{e.special}</span>}
+          </div>
+        </div>
+        <time class="hero-date" datetime={`${isoDate(e.date)}T${e.start}+09:00`}>
+          <small>{date.year}</small><b>{date.day}</b><small>({date.week})</small>
+        </time>
+      </>
+    ) : (
+      <>
+        <h2>次回<span class="wide">のもくもく会</span></h2>
+        <p class="hero-date"><b>準備中</b></p>
+      </>
+    )}
+  </div>
+  <p class="line">毎月<strong>最終日曜日</strong>に開催している山梨のもくもく会</p>
+  <div class="window"><Image src={room} alt="長机を囲んで、参加者がそれぞれのノートPCで作業している" widths={[500, 900, 1400]} sizes="(min-width: 900px) 60vw, 130vw" loading="eager" /></div>
+  <div class="hero-where">
+    {e ? (
+      <>
+        <p class="hero-time">{e.start}-{e.end}{e.open && <small>開場 {e.open}</small>}</p>
+        {e.venues.map((v) => <p>{v.area}会場：<a href="#access">{v.name}</a> {v.room && <span class="keep">{v.room}</span>}</p>)}
+        <p>{[`参加費 ${e.fee}`, online].filter(Boolean).join(' / ')}</p>
+        {e.note && <p>{e.note}</p>}
+        <a class="cta" href={e.connpass}>申し込みはこちら</a>
+      </>
+    ) : (
+      <>
+        <p>決まりしだい、connpassと<a href={urls.discord}>Discord</a>でお知らせします。</p>
+        <a class="cta" href="https://kainokuni.connpass.com/">connpassを見る</a>
+      </>
+    )}
+  </div>
+  {/* 狭い画面だけ: 上の場所を写真に譲り、メニューは申し込みの下に置く */}
+  <nav class="hero-nav" aria-label="メイン">{nav.map(([label, href]) => <a href={href}>{label}</a>)}</nav>
+</section>
