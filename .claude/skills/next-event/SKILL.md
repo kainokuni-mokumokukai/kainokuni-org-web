@@ -57,6 +57,5 @@ npm run check && npm run build
 
 公開したら、運営に残りの作業を伝える。
 
-- 参加者アンケート: フォームを作り、開催前にGitHubの Actions →「アンケートを設定」でURLを入れる
 - Googleカレンダー: 開催日が入っているか（サイトのカレンダーに出る）
 - 前の回の開催報告がまだなら、event-report で作れる

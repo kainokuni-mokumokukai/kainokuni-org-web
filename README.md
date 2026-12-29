@@ -21,7 +21,7 @@ npm run build    # dist/ に出力
 | 「これまでのもくもく会」の写真（人が写っているものがおすすめ） | 各回の `thumbnail`（省略時は `photos` の1枚目） |
 | 当日の流れ | `src/data/flow.ts`（Instagramの投稿と同じ内容） |
 | 期の定義 | `src/data/terms.ts` |
-| 参加者アンケート（`/q` の移動先） | 各回の `survey`。フォームは毎回作り、開催前にGitHubの Actions →「アンケートを設定」→「Run workflow」でURLを入れる（公開まで自動） |
+| 参加者アンケート（`/q` の移動先） | `src/data/survey.ts`。開催の回とは紐づけず、いまのURLを1つだけ持つ。フォームを新しく作ったら、GitHubの Actions →「アンケートを設定」→「Run workflow」でURLを入れる（公開まで自動） |
 | サイト内URL | `src/lib/urls.ts` と `src/pages/` |
 
 1回の開催につき1ファイルです。告知から報告まで同じファイルを使い、URLも `/events/<回番号>/` のまま変わりません。`status` で表示が切り替わります。
