@@ -10,6 +10,9 @@ connpass: https://kainokuni.connpass.com/event/398700/
 slides:
   url: https://www.docswell.com/s/kainokuni_org/KY86DE-20260927
   cover: ./slides.jpg
+photos:
+  - ./photo-1.jpg
+  - ./photo-2.jpg
 ---
 
 31回目となる甲斐国もくもく会を、山梨県立図書館 交流ルームで開催しました。

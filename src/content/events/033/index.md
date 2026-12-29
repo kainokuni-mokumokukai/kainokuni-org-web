@@ -10,6 +10,9 @@ connpass: https://kainokuni.connpass.com/event/405288/
 slides:
   url: https://www.docswell.com/s/kainokuni_org/59NJEW-20261128
   cover: ./slides.jpg
+photos:
+  - ./photo-1.jpg
+  - ./photo-2.jpg
 ---
 
 33回目となる甲斐国もくもく会を、山梨県立図書館 交流ルームとオンラインで開催しました。

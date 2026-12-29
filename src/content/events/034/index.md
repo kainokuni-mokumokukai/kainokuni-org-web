@@ -11,6 +11,9 @@ survey: https://docs.google.com/forms/d/e/1FAIpQLSdwCpfxFd90hY4BsPm9Nx5CDCuwbeiv
 slides:
   url: https://www.docswell.com/s/kainokuni_org/KL3W7Q-20261227
   cover: ./slides.jpg
+photos:
+  - ./photo-1.jpg
+  - ./photo-2.jpg
 ---
 
 34回目となる甲斐国もくもく会を、山梨県立図書館 交流ルームで開催しました。2026年最後の開催となりました。

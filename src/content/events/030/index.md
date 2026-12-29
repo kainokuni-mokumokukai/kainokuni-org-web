@@ -14,6 +14,16 @@ slides:
 talks:
   - speaker: "村沢アズサ"
   - speaker: "Yoshiharu Satoh"
+    title: "増え続ける認証情報どうしてる？ TOTPアプリ〜Hiken（秘鍵）〜の紹介"
+photos:
+  - ./photo-1.jpg
+  - ./photo-2.jpg
+  - ./photo-3.jpg
+  - ./photo-4.jpg
+  - ./photo-5.jpg
+  - ./photo-6.jpg
+  - ./photo-7.jpg
+  - ./photo-8.jpg
 ---
 
 30回目となる甲斐国もくもく会を、出張版として北杜市・清里の「[八ヶ岳コモンズ](https://mt8commons.com/)」で開催しました。北杜市での開催は、2025年8月に続き2回目です。
