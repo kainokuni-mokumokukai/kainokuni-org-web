@@ -33,6 +33,10 @@ npm run build    # dist/ に出力
 
 `status: next` の回が無いときは「準備中」の表示になります。項目の一覧は `src/content.config.ts` にあります。
 
+### 開催報告を作る
+
+Claude Codeで「#34の報告を作って」と頼むと、`.claude/skills/event-report/` の手順で、情報の取得から下書きまで進みます。Discordを読むには、最初に1回だけ[準備](.claude/skills/event-report/setup.md)が必要です。
+
 ## 公開
 
 GitHub Actions の「Deploy to GitHub Pages」を手動で実行します。事前にリポジトリ設定の Pages で Source を「GitHub Actions」にしてください。

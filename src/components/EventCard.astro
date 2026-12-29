@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import icon from '../assets/icon.svg';
 import { formatDate } from '../lib/date';
 import { eventPhoto, type EventData } from '../lib/events';
 import { urls } from '../lib/urls';
@@ -11,4 +12,4 @@ const { event: e } = Astro.props;
 const photo = eventPhoto(e);
 ---
 
-<a class="event-card" href={urls.event(e.number)}>{photo && <Image src={photo} alt="" width={320} height={220} fit="cover" />}<b>#{e.number}</b><span>{formatDate(e.date)}</span><span>{e.title}</span></a>
+<a class="event-card" href={urls.event(e.number)}>{photo ? <Image src={photo} alt="" width={320} height={220} fit="cover" /> : <img class="no-photo" src={icon.src} alt="" width="320" height="220" />}<b>#{e.number}</b><span>{formatDate(e.date)}</span><span>{e.title}</span></a>
