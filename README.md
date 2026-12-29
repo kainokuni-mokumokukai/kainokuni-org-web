@@ -44,7 +44,7 @@ Claude Codeで「#34の報告を作って」と頼むと、`.claude/skills/event
 
 ## 公開
 
-GitHub Actions の「Deploy to GitHub Pages」を手動で実行します。事前にリポジトリ設定の Pages で Source を「GitHub Actions」にしてください。
+`main` に入ると、GitHub Actions の「Deploy to GitHub Pages」が動いて自動で公開されます。検査やビルドに失敗したときは公開されず、前の内容が残ります。同じものを手動で実行して公開し直すこともできます。事前にリポジトリ設定の Pages で Source を「GitHub Actions」にしてください。
 
 `www.kainokuni.org` 以外のURLで公開したときは、検索結果に出ないように全ページへ `noindex` が入ります。独自ドメインで公開し直すと自動で外れます。
 
