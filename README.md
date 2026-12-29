@@ -34,6 +34,10 @@ npm run build    # dist/ に出力
 
 `status: next` の回が無いときは「準備中」の表示になります。項目の一覧は `src/content.config.ts` にあります。
 
+### 次回の告知を作る
+
+connpassでイベントを公開したあと、Claude Codeで「#36を次回にして」と頼むと、`.claude/skills/next-event/` の手順で、日時、会場、画像の取り込みから確認まで進みます。前の回が終わってから使います。告知のあとで会場や時間が変わったときも、同じように頼めます。
+
 ### 開催報告を作る
 
 Claude Codeで「#34の報告を作って」と頼むと、`.claude/skills/event-report/` の手順で、情報の取得から下書きまで進みます。Discordを読むには、最初に1回だけ[準備](.claude/skills/event-report/setup.md)が必要です。

@@ -20,6 +20,8 @@ import stickers from '../assets/about-3.jpg';
 
 const { next: nextEvent, past } = await getEvents();
 const next = nextEvent?.data;
+// 期の最初の回がまだ次回のうちは、開催一覧にその期の見出しが無い
+const termsHeld = terms.filter((t) => past.some((e) => e.data.term === t.number));
 const photo = (n: number) => {
   const e = past.find((e) => e.data.number === n);
   return e && eventPhoto(e.data);
@@ -68,7 +70,7 @@ const ways = [[coding, 'プログラミング'], [design, 'Webサイト制作'],
     <ul id="swipe" class="swipe" tabindex="0" aria-label="これまでの回。横にスクロールできます">
       {past.map((e) => <li><EventCard event={e.data} /></li>)}
     </ul>
-    <p class="past-foot"><span class="terms">{terms.map((t) => <a href={urls.term(t.number)}>{t.number}期</a>)}</span><span class="swipe-label" aria-hidden="true">Swipe ▶▶</span><span class="arrows"><button type="button" data-step="-1" aria-controls="swipe" aria-label="新しい回へ">◀</button><button type="button" data-step="1" aria-controls="swipe" aria-label="前の回へ">▶</button></span></p>
+    <p class="past-foot"><span class="terms">{termsHeld.map((t) => <a href={urls.term(t.number)}>{t.number}期</a>)}</span><span class="swipe-label" aria-hidden="true">Swipe ▶▶</span><span class="arrows"><button type="button" data-step="-1" aria-controls="swipe" aria-label="新しい回へ">◀</button><button type="button" data-step="1" aria-controls="swipe" aria-label="前の回へ">▶</button></span></p>
   </section>
 
   <section class="wide story">
