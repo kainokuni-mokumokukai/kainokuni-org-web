@@ -1,0 +1,19 @@
+---
+// 旧サイトの /archive は、過去のconnpassの告知文からリンクされているので、開催一覧へ転送する
+import { urls } from '../lib/urls';
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>開催一覧へ移動します | 甲斐国もくもく会</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={new URL(urls.events, Astro.site)} />
+    <meta http-equiv="refresh" content={`0; url=${urls.events}`} />
+  </head>
+  <body>
+    <p><a href={urls.events}>開催一覧へ移動します</a></p>
+  </body>
+</html>

@@ -6,7 +6,7 @@ term: 1
 venues:
   - area: "甲府"
     name: "やまなし地域づくり交流センター 第1会議室"
-connpass: https://kainokuni.connpass.com/event/335453/
+connpass: https://kainokuni.connpass.com/event/336033/
 slides:
   url: https://www.docswell.com/s/kainokuni_org/5QRNXR-20250223
   cover: ./slides.png
