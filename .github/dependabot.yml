@@ -1,0 +1,29 @@
+# 月に1回、新しいバージョンをまとめて提案する
+# 脆弱性の修正はここの予定や待ち日数に関係なく、見つかりしだい届く（リポジトリ設定の Dependabot security updates）
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+      time: "09:00"
+      timezone: Asia/Tokyo
+    # 乗っ取られたパッケージが公開直後に入るのを避けるため、公開から7日待つ
+    cooldown:
+      default-days: 7
+    # メジャーアップデートはまとめず、1つずつ確かめる
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+      time: "09:00"
+      timezone: Asia/Tokyo
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]
