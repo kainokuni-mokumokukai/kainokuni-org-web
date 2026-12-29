@@ -179,22 +179,8 @@ main > * { min-width: 0; }
 .page-head small, .term h2 small { font-size: var(--t2); font-weight: 400; }
 .lookback { display: flex; gap: var(--s2); align-items: center; line-height: 1.6; }
 .lookback img { flex: none; width: 9rem; border-radius: var(--s1); }
-.report { display: grid; gap: var(--s3); align-items: start; scroll-margin-top: var(--s4); }
-.report h2 { width: auto; min-width: 0; margin: var(--s3) 0 0; padding: 0; background: none; color: var(--brand); font: 700 var(--t3)/1.5 var(--font); text-align: left; }
 .event-date { font-weight: 700; line-height: 1.4; }
 .event-date b { font-size: var(--t4); }
-.venues { margin-bottom: var(--s2); font-size: var(--t1); }
-.talks { margin-top: var(--s1); }
-.talks span:first-child { margin-right: var(--s2); }
-.links { display: flex; flex-wrap: wrap; gap: 0 var(--s3); }
-/* 写真は雰囲気が伝わる程度の小ささで添える */
-.media { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s1); align-items: start; }
-.media .photos { grid-column: 2 / -1; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s1); }
-.media .photos:first-child { grid-column: 1 / -1; grid-template-columns: repeat(3, 1fr); }
-.media img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--s1); }
-.slides { text-decoration: none; }
-.slides .button { display: block; margin-top: var(--s1); border: 2px solid; border-radius: 99px; font-size: var(--t1); font-weight: 700; text-align: center; }
-
 .more { width: min(100%, 24rem); margin: var(--s3) auto 0; }
 .term { scroll-margin-top: var(--s2); }
 .term-title { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); align-items: center; justify-content: space-between; margin-bottom: var(--s3); }
@@ -204,6 +190,23 @@ main > * { min-width: 0; }
 /* 1回ごとのページ */
 .page-head:has(.event-title) { justify-content: start; }
 .page-head .event-title { font-size: var(--t4); word-break: keep-all; overflow-wrap: anywhere; }
+.event-title small { display: block; font-size: var(--t3); font-weight: inherit; }
+.event-meta { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 0 var(--s3); align-items: baseline; line-height: 1.6; }
+/* 開催報告。写真は、雰囲気がわかる程度の小ささでそろえる */
+.report { display: grid; gap: var(--s4); align-items: start; }
+.report-main { display: grid; gap: var(--s3); min-width: 0; max-width: 40rem; }
+.photos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s1); }
+.photos img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--s1); }
+.card.report h2 { width: auto; min-width: 0; margin: 0 0 var(--s1); padding: 0; background: none; color: var(--brand); font: 700 var(--t3)/1.5 var(--font); text-align: left; }
+.talks { border-top: 1px solid var(--pale); }
+.talks li { padding-block: var(--s1); border-bottom: 1px solid var(--pale); line-height: 1.6; }
+.talks b { display: block; }
+.report-side { display: grid; gap: var(--s2); }
+.report .button { display: grid; place-items: center; min-height: 44px; padding-inline: var(--s2); border: 2px solid var(--brand); border-radius: 99px; color: var(--brand); font-size: var(--t1); font-weight: 700; line-height: 1.4; text-decoration: none; }
+.report a.button:hover, .slides:hover .button { background: var(--brand); color: #fff; }
+/* 資料の表紙は写真と見分けやすいように、切らずに枠を付ける */
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); align-items: center; text-decoration: none; }
+.slides img { width: 100%; height: auto; border: 1px solid var(--pale); border-radius: var(--s1); }
 .notice.plain { width: 100%; padding: 0; background: none; }
 .notice-image { width: 15rem; margin-bottom: var(--s1); }
 .pager { display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--s2); align-items: center; padding: var(--s2) var(--s1) 0; font-weight: 700; }
@@ -249,6 +252,8 @@ main > * { min-width: 0; }
   .about { grid-template-columns: 1fr 1fr; gap: var(--s4); }
   .actions { grid-template-columns: 1fr 1fr; }
   .swipe { margin-inline: calc(-1 * var(--s4)); padding-inline: var(--s4); scroll-padding-inline: var(--s4); }
-  .report { grid-template-columns: 1fr 24rem; gap: var(--s4); }
+  .report { grid-template-columns: minmax(0, 1fr) 17rem; }
+  .photos { grid-template-columns: repeat(3, 1fr); }
+  .slides { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { html, .swipe { scroll-behavior: auto; } }
