@@ -7,6 +7,7 @@ venues:
   - area: "甲府"
     name: "山梨県立図書館 交流ルーム 102"
 connpass: https://kainokuni.connpass.com/event/408101/
+survey: https://docs.google.com/forms/d/e/1FAIpQLSdwCpfxFd90hY4BsPm9Nx5CDCuwbeiv3CLCF5f3fl_8QqzgQQ/viewform
 slides:
   url: https://www.docswell.com/s/kainokuni_org/KL3W7Q-20261227
   cover: ./slides.jpg

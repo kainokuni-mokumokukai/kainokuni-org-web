@@ -38,6 +38,8 @@ const events = defineCollection({
           )
           .default([]),
         connpass: z.url(),
+        /** 参加者アンケートのフォーム。/q はいちばん新しい回のアンケートへ移る */
+        survey: z.url().optional(),
 
         // 告知で使う項目
         online: z.boolean().default(true),
