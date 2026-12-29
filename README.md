@@ -36,3 +36,5 @@ npm run build    # dist/ に出力
 ## 公開
 
 GitHub Actions の「Deploy to GitHub Pages」を手動で実行します。事前にリポジトリ設定の Pages で Source を「GitHub Actions」にしてください。
+
+`www.kainokuni.org` 以外のURLで公開したときは、検索結果に出ないように全ページへ `noindex` が入ります。独自ドメインで公開し直すと自動で外れます。

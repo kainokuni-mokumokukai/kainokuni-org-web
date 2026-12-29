@@ -30,6 +30,8 @@ const nav = [
 const next = (await getEvents()).next?.data;
 const here = Astro.url.pathname.replace(/\/?$/, '/');
 const canonical = new URL(Astro.url.pathname, Astro.site);
+// 試験公開など、本番のドメイン以外に置いたときは検索結果に出さない
+const isProduction = Astro.site?.hostname === 'www.kainokuni.org';
 ---
 
 <!doctype html>
@@ -39,6 +41,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    {!isProduction && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href={icon.src} />
     <link rel="icon" type="image/png" sizes="512x512" href={path('/icon.png')} />
