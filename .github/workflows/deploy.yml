@@ -3,6 +3,12 @@ name: Deploy to GitHub Pages
 # 公開方針が決まるまでは手動実行のみ
 on:
   workflow_dispatch:
+  # 「アンケートを設定」から、書き換えたあとのコミットを指定して呼ばれる
+  workflow_call:
+    inputs:
+      ref:
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -18,6 +24,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref || github.sha }}
       - uses: actions/setup-node@v7
         with:
           node-version: 24

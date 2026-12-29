@@ -1,0 +1,61 @@
+name: アンケートを設定
+
+# 参加者アンケート（/q の移動先）を書き換えて、公開まで行う
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: GoogleフォームのURL（回答用）
+        required: true
+        type: string
+      number:
+        description: 回番号（空なら次回）
+        required: false
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: survey
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - id: survey
+        run: node scripts/set-survey.mjs
+        env:
+          SURVEY_URL: ${{ inputs.url }}
+          EVENT_NUMBER: ${{ inputs.number }}
+      - id: commit
+        env:
+          NUMBER: ${{ steps.survey.outputs.number }}
+        run: |
+          if ! git diff --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -am "#${NUMBER}の参加者アンケートを設定"
+            git push origin HEAD:main
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  deploy:
+    needs: update
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy.yml
+    with:
+      ref: ${{ needs.update.outputs.sha }}
