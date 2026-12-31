@@ -173,7 +173,9 @@ main > * { min-width: 0; }
 /* 写真がまだない回 */
 .event-card .no-photo { height: auto; padding: var(--s3); background: var(--pale); object-fit: contain; opacity: 0.5; }
 .event-card b { color: var(--brand); font-family: var(--date); font-size: var(--t3); line-height: 1.3; }
-.event-card:hover span:last-child { text-decoration: underline; }
+.event-card b:has(.tag) { display: flex; align-items: center; gap: 0.4rem; }
+.event-card .tag { padding-inline: 0.4rem; font: 700 0.75rem/1.6 var(--font); }
+.event-card:hover > span:last-child { text-decoration: underline; }
 .past-foot { display: flex; flex-wrap: wrap; gap: var(--s1); align-items: center; justify-content: space-between; }
 .terms { display: flex; gap: var(--s1); }
 .terms a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.75rem; border: 2px solid var(--brand); border-radius: 99px; background: #fff; font-weight: 700; white-space: nowrap; text-decoration: none; }
