@@ -8,10 +8,19 @@ const invite = 'https://discord.gg/RxcaFezRy5';
 <Base title="Discord" description="甲斐国もくもく会 Discord サーバーのご案内">
   <div class="page-head"><h1>Discord</h1></div>
   <div class="card wide discord">
-    <p class="say"><span class="keep">甲斐国もくもく会</span> <span class="keep">Discord サーバー</span></p>
-    <p>甲斐国もくもく会では、イベント案内やメンバー同士の交流を行うための Discord サーバーを運営しています。</p>
-    <p>本コミュニティに興味をお持ちの方は、下記リンクから Discord にご参加ください。</p>
-    <p class="more"><a class="cta" href={invite}>Discord に参加する</a></p>
-    <Image class="shot" src={shot} alt="Discord サーバーの画面" widths={[480, 960, 1280]} sizes="(min-width: 1000px) 960px, 100vw" />
+    <div>
+      <p class="say"><span class="keep">甲斐国もくもく会の</span><wbr /><span class="keep"><mark>オンライン交流の場</mark>です</span></p>
+      <p class="intro"><b>Discord（ディスコード）</b>で、会話や情報共有をしています。<br />もくもく会に参加したことがない方も、参加できます。</p>
+    </div>
+    <Image class="shot" src={shot} alt="Discord サーバーの画面。左にチャンネルの一覧、右に投稿が並んでいる" widths={[480, 960, 1280]} sizes="(min-width: 900px) 560px, 100vw" loading="eager" />
+    <ul class="checks">
+      <li>自宅からの<b>オンライン参加</b>に</li>
+      <li><b>雑談</b>や、ちょっとした<b>相談</b>に</li>
+      <li>外部<b>イベントの情報共有</b>に</li>
+    </ul>
+    <div>
+      <p class="more"><a class="cta" href={invite}>Discord に参加する</a></p>
+      <p class="first">はじめて使う方は、無料のアカウント登録が必要です。スマホでもパソコンでも使えます。</p>
+    </div>
   </div>
 </Base>

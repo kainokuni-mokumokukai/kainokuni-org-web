@@ -152,10 +152,10 @@ main > * { min-width: 0; }
 /* 写真が見えるよう、文は重ねずに下へ並べる */
 .merits { display: flex; flex-direction: column; gap: var(--s3); }
 .merits > img { width: 100%; height: 9.5rem; border-radius: var(--radius); object-fit: cover; }
-.merits ul { display: grid; gap: 0.6rem; align-self: center; }
-.merits li { position: relative; padding-left: 2rem; font-size: 1.0625rem; font-weight: 700; line-height: 1.4; }
-.merits li::before { content: ''; position: absolute; left: 0; top: 0.05em; width: 1.35rem; height: 1.35rem; border-radius: 50%; background: var(--brand); }
-.merits li::after { content: ''; position: absolute; left: 0.48rem; top: 0.28rem; width: 0.38rem; height: 0.68rem; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(42deg); }
+.checks { display: grid; gap: 0.6rem; align-self: center; }
+.checks li { position: relative; padding-left: 2rem; font-size: 1.0625rem; font-weight: 700; line-height: 1.4; }
+.checks li::before { content: ''; position: absolute; left: 0; top: 0.05em; width: 1.35rem; height: 1.35rem; border-radius: 50%; background: var(--brand); }
+.checks li::after { content: ''; position: absolute; left: 0.48rem; top: 0.28rem; width: 0.38rem; height: 0.68rem; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(42deg); }
 
 /* 4枚目: 当日の流れ */
 .flow { display: grid; gap: var(--s3); }
@@ -270,8 +270,15 @@ main > * { min-width: 0; }
 .add-note { margin-top: var(--s3); text-align: center; text-wrap: balance; word-break: auto-phrase; }
 .add-note + .more { margin-top: var(--s1); }
 .flyer { max-width: 47.5rem; margin-inline: auto; aspect-ratio: 1 / 1.4143; }
-.discord p:not(.say, .more) { max-width: 40rem; margin: 0 auto var(--s2); }
-.shot { max-width: min(100%, 60rem); margin: var(--s4) auto 0; border-radius: 1rem; }
+.discord { display: grid; gap: var(--s3); }
+.discord p { text-align: center; }
+.discord .say { margin-bottom: var(--s1); word-break: normal; }
+.discord .intro { text-wrap: pretty; word-break: auto-phrase; }
+.discord b { color: var(--brand); }
+.discord .checks { width: fit-content; margin-inline: auto; }
+.discord .more { margin-top: 0; }
+.discord .first { max-width: 24rem; margin: var(--s2) auto 0; font-size: var(--t1); line-height: 1.7; text-wrap: balance; word-break: auto-phrase; }
+.shot { width: 100%; max-width: 36rem; margin-inline: auto; border-radius: 1rem; }
 
 /* 幅の狭いスマホでは折り返しが増えるので、それより広いときだけ大きくする */
 @media (min-width: 360px) {
@@ -294,6 +301,9 @@ main > * { min-width: 0; }
   .sticker.two { top: 56%; right: 6%; }
   /* 隣のカードより短いときは、写真を下まで広げて空きを作らない */
   .what { display: flex; flex-direction: column; }
+  .discord { grid-template-columns: 1.15fr 1fr; gap: var(--s3) var(--s4); align-items: center; }
+  .shot { grid-row: 1 / 4; }
+  .discord > :not(.shot) { grid-column: 2; }
   .merits { flex: 1; }
   .merits > img { flex: 1 0 9.5rem; height: 0; }
   /* 会場の枠も同じように、地図を下まで広げる */
