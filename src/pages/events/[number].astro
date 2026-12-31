@@ -33,11 +33,15 @@ const image = e.slides && (await getImage({ src: e.slides.cover, width: 1200, fo
   <Redirect to={urls.home} label="次回の案内" />
 ) : (
   <Base title={number ? `${number} ${e.title}` : e.title} description={description} image={image}>
-    <nav class="wide pager" aria-label="前後の回">
-      {older ? <a href={urls.event(older.data.number)} rel="prev">◀ #{older.data.number}</a> : <span></span>}
-      <a href={urls.events}>開催報告</a>
-      {newer ? <a href={urls.event(newer.data.number)} rel="next">#{newer.data.number} ▶</a> : <span></span>}
-    </nav>
+    <div class="wide pager">
+      <a class="back" href={urls.events} aria-label="開催報告の一覧へ戻る">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8H2.5M7.5 2.8 2.3 8l5.2 5.2" /></svg>開催報告
+      </a>
+      <nav class="terms" aria-label="前後の回">
+        {older && <a href={urls.event(older.data.number)} rel="prev">◀ #{older.data.number}</a>}
+        {newer && <a href={urls.event(newer.data.number)} rel="next">#{newer.data.number} ▶</a>}
+      </nav>
+    </div>
     <EventReport event={event} number={number} />
   </Base>
 )}

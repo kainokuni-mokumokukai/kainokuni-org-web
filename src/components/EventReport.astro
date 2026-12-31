@@ -12,6 +12,8 @@ interface Props {
 const { event, number } = Astro.props;
 const d = event.data;
 const { Content } = await render(event);
+// スマホでは最初の2枚だけを文章より先に出す。それ以上は文章が遠くなるので、資料と一緒に置く
+const photoGroups = [d.photos.slice(0, 2), d.photos.slice(2)];
 // 資料のURLは https://www.docswell.com/s/<ユーザー>/<ID>-<名前>。埋め込みにはIDだけを使う
 const slideId = d.slides?.url.split('/').pop()?.split('-')[0];
 ---
@@ -19,15 +21,14 @@ const slideId = d.slides?.url.split('/').pop()?.split('-')[0];
 <article class="card wide report">
   <div class="report-main">
     <header>
-      <h1 class="event-title">{number && <small>{number}</small>}{d.title}</h1>
-      <p><EventDate date={d.date} time={d.start} /> {d.special && <span class="tag">{d.special}</span>}</p>
+      <h1 class="event-title">{(number || d.special) && <small>{number}{d.special && <span class="tag">{d.special}</span>}</small>}{d.title}</h1>
+      <p><EventDate date={d.date} time={d.start} /></p>
       <ul>
         {d.venues.map((v) => (
-          <li><strong>{v.area}会場</strong>：{v.name}{v.room && ` ${v.room}`}{v.host && <>（会場運営：<a href={v.host.url}>{v.host.name}</a>）</>}</li>
+          <li><strong class="place">{v.area}</strong><span>{v.name}{v.room && ` ${v.room}`}{v.host && <>（会場運営：<a href={v.host.url}>{v.host.name}</a>）</>}</span></li>
         ))}
       </ul>
     </header>
-    <a class="button" href={d.connpass}>connpassのイベントページ</a>
     <div class="prose">{d.status === 'pending' ? <p class="pending">開催報告準備中</p> : <Content />}</div>
     {d.talks.length > 0 && (
       <div>
@@ -39,6 +40,7 @@ const slideId = d.slides?.url.split('/').pop()?.split('-')[0];
         </ul>
       </div>
     )}
+    <a class="button" href={d.connpass}>connpassのイベントページ</a>
   </div>
   {(d.slides || d.photos.length > 0) && (
     <aside class="report-side">
@@ -46,11 +48,11 @@ const slideId = d.slides?.url.split('/').pop()?.split('-')[0];
         <iframe class="slides" src={`https://www.docswell.com/slide/${slideId}/embed`} title={`${d.title}の資料`} loading="lazy" allowfullscreen></iframe>
       )}
       {/* 写真は、雰囲気がわかる程度の小ささにとどめ、大きい画像は書き出さない */}
-      {d.photos.length > 0 && (
-        <div class="photos">
-          {d.photos.map((src, i) => <Image src={src} alt={`当日の様子 ${i + 1}`} width={400} widths={[200, 400]} sizes="(min-width: 900px) 196px, 45vw" />)}
+      {photoGroups.map((photos, g) => photos.length > 0 && (
+        <div class:list={['photos', g === 0 && 'first']}>
+          {photos.map((src, i) => <Image src={src} alt={`当日の様子 ${g * 2 + i + 1}`} width={400} widths={[200, 400]} sizes="(min-width: 900px) 196px, 45vw" />)}
         </div>
-      )}
+      ))}
     </aside>
   )}
 </article>
