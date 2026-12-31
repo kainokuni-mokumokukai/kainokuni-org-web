@@ -1,13 +1,12 @@
 ---
 import { Image } from 'astro:assets';
 import EventCard from '../../components/EventCard.astro';
-import EventDate from '../../components/EventDate.astro';
 import { terms } from '../../data/terms';
 import Base from '../../layouts/Base.astro';
 import { getEvents } from '../../lib/events';
 import { urls } from '../../lib/urls';
 
-const { next, past } = await getEvents();
+const { past } = await getEvents();
 const groups = terms.map((term) => ({ term, events: past.filter((e) => e.data.term === term.number) })).filter((g) => g.events.length > 0);
 ---
 
@@ -16,9 +15,6 @@ const groups = terms.map((term) => ({ term, events: past.filter((e) => e.data.te
     <h1>開催一覧</h1>
     <nav class="terms" aria-label="期">{groups.map(({ term }) => <a href={urls.term(term.number)}>{term.number}期</a>)}</nav>
   </div>
-  {next && (
-    <a class="card wide next-link" href={urls.event(next.data.number)}><span class="tag">次回</span><EventDate date={next.data.date} /><span class="title">{next.data.title}</span></a>
-  )}
   {groups.map(({ term, events }) => (
     <section class="card wide term" id={`term-${term.number}`}>
       <h2>{term.number}期 <small>{term.start} - {term.end}</small></h2>

@@ -1,53 +1,34 @@
 ---
-import { Image } from 'astro:assets';
 import type { EventData } from '../lib/events';
 import BigDate from './BigDate.astro';
 import SnsLinks from './SnsLinks.astro';
 
 interface Props {
   event: EventData;
-  /** 題名を見出しに出しているページ（各回のページ）では true。題名を省き、告知画像を出す */
-  plain?: boolean;
 }
-const { event: e, plain = false } = Astro.props;
+const { event: e } = Astro.props;
 const online = e.venues.length === 0 ? 'オンライン開催' : e.online && 'オンライン参加可能';
 ---
 
-{plain ? (
-  <>
-    {e.noticeImage && <Image class="notice-image" src={e.noticeImage} alt="" widths={[240, 480]} sizes="240px" loading="eager" />}
-    <BigDate date={e.date} />
-    <p class="time">{e.start}-{e.end}{e.open && <> (開場 {e.open})</>}</p>
-    <ul class="places">
-      {e.venues.map((v) => <li><span class="tag">{v.area}</span> <a href="#access">{v.name}</a>{v.room && <span class="keep"> {v.room}</span>}</li>)}
-    </ul>
-    <p class="fee">{[`参加費 ${e.fee}`, online].filter(Boolean).join(' / ')}{e.note && <><br />{e.note}</>}</p>
-    <a class="cta" href={e.connpass}>申し込みはこちら</a>
-    <SnsLinks event={e} />
-  </>
-) : (
-  <>
-    <div class="notice-head">
-      <div>
-        <h2>次回開催のお知らせ</h2>
-        <p>{e.title}</p>
-        {e.special && <span class="tag">{e.special}</span>}
-      </div>
-      <SnsLinks event={e} />
-    </div>
-    <BigDate date={e.date} />
-    <dl class="facts">
-      <div><dt>時間</dt><dd><b class="hours">{e.start}-{e.end}</b>{e.open && <>{' '}<span class="keep">(開場 {e.open})</span></>}</dd></div>
-      <div>
-        <dt>場所</dt>
-        <dd>
-          {e.venues.map((v) => <p><strong class="place">{v.area}</strong><a href="#access">{v.name}</a>{v.room}</p>)}
-          {online && <p>{online}</p>}
-        </dd>
-      </div>
-      <div><dt>参加費</dt><dd>{e.fee}</dd></div>
-    </dl>
-    {e.note && <p class="notice-text">{e.note}</p>}
-    <a class="cta" href={e.connpass}>申し込みはこちら</a>
-  </>
-)}
+<div class="notice-head">
+  <div>
+    <h2>次回開催のお知らせ</h2>
+    <p>{e.title}</p>
+    {e.special && <span class="tag">{e.special}</span>}
+  </div>
+  <SnsLinks event={e} />
+</div>
+<BigDate date={e.date} />
+<dl class="facts">
+  <div><dt>時間</dt><dd><b class="hours">{e.start}-{e.end}</b>{e.open && <>{' '}<span class="keep">(開場 {e.open})</span></>}</dd></div>
+  <div>
+    <dt>場所</dt>
+    <dd>
+      {e.venues.map((v) => <p><strong class="place">{v.area}</strong><a href="#access">{v.name}</a>{v.room}</p>)}
+      {online && <p>{online}</p>}
+    </dd>
+  </div>
+  <div><dt>参加費</dt><dd>{e.fee}</dd></div>
+</dl>
+{e.note && <p class="notice-text">{e.note}</p>}
+<a class="cta" href={e.connpass}>申し込みはこちら</a>

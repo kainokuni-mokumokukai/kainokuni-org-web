@@ -1,18 +1,17 @@
 ---
 import { getImage } from 'astro:assets';
-import { render } from 'astro:content';
 import EventReport from '../../components/EventReport.astro';
-import Flow from '../../components/Flow.astro';
-import NextAccess from '../../components/NextAccess.astro';
-import Notice from '../../components/Notice.astro';
 import Base from '../../layouts/Base.astro';
+import Redirect from '../../layouts/Redirect.astro';
 import { formatDate } from '../../lib/date';
 import { getEvents, type Event } from '../../lib/events';
 import { urls } from '../../lib/urls';
 
 export async function getStaticPaths() {
-  const { all } = await getEvents();
-  return all.map((event, i) => ({ params: { number: String(event.data.number) }, props: { event, newer: all[i - 1], older: all[i + 1] } }));
+  const { next, past } = await getEvents();
+  const page = (event: Event, props = {}) => ({ params: { number: String(event.data.number) }, props: { event, ...props } });
+  // 次回の案内はトップにあるので、開催が終わるまではトップへ移す。終わると同じURLが開催報告になる
+  return [...(next ? [page(next)] : []), ...past.map((event, i) => page(event, { newer: past[i - 1], older: past[i + 1] }))];
 }
 interface Props {
   event: Event;
@@ -24,34 +23,21 @@ const e = event.data;
 const isNext = e.status === 'next';
 // 出張版などは題名に番号が無く、同じ題名の回もあるので、番号を添える
 const number = new RegExp(`#${e.number}(?!\\d)`).test(e.title) ? undefined : `#${e.number}`;
-const { Content } = await render(event);
 const place = e.venues.map((v) => `${v.area}会場：${v.name}`).join('、') || 'オンライン開催';
-const description = `${formatDate(e.date)} ${place}。${isNext ? '参加者を募集しています。' : e.status === 'pending' ? '開催の記録です。' : '開催報告です。'}`;
+const description = `${formatDate(e.date)} ${place}。${e.status === 'pending' ? '開催の記録です。' : '開催報告です。'}`;
 // 共有したときに出る画像。写真は大きく見せたくないので使わず、資料の表紙を切らずに使う。無ければサイト共通の画像になる
-const shared = isNext
-  ? e.noticeImage && { src: e.noticeImage, height: 630, fit: 'cover' }
-  : e.slides && { src: e.slides.cover };
-const image = shared && (await getImage({ ...shared, width: 1200, format: 'jpg' })).src;
+const image = e.slides && (await getImage({ src: e.slides.cover, width: 1200, format: 'jpg' })).src;
 ---
 
-<Base title={number ? `${number} ${e.title}` : e.title} description={description} image={image}>
-  <nav class="wide pager" aria-label="前後の回">
-    {older ? <a href={urls.event(older.data.number)} rel="prev">◀ #{older.data.number}</a> : <span></span>}
-    <a href={urls.events}>開催一覧</a>
-    {newer ? <a href={urls.event(newer.data.number)} rel="next">#{newer.data.number} ▶</a> : <span></span>}
-  </nav>
-  {isNext ? (
-    <>
-      <div class="page-head">
-        <h1 class="event-title">{number && <small>{number}</small>}{e.title}</h1>
-        <span class="tag">{e.special ? `次回・${e.special}` : '次回'}</span>
-      </div>
-      <div class="card"><div class="notice plain"><Notice event={e} plain /></div></div>
-      <div class="card"><NextAccess event={e} dated={false} /></div>
-      {event.body?.trim() && <div class="card wide prose-card"><div class="prose"><Content /></div></div>}
-      <Flow />
-    </>
-  ) : (
+{isNext ? (
+  <Redirect to={urls.home} label="次回の案内" />
+) : (
+  <Base title={number ? `${number} ${e.title}` : e.title} description={description} image={image}>
+    <nav class="wide pager" aria-label="前後の回">
+      {older ? <a href={urls.event(older.data.number)} rel="prev">◀ #{older.data.number}</a> : <span></span>}
+      <a href={urls.events}>開催一覧</a>
+      {newer ? <a href={urls.event(newer.data.number)} rel="next">#{newer.data.number} ▶</a> : <span></span>}
+    </nav>
     <EventReport event={event} number={number} />
-  )}
-</Base>
+  </Base>
+)}

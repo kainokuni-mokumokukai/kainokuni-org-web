@@ -43,6 +43,7 @@ const events = defineCollection({
         online: z.boolean().default(true),
         fee: z.string().default('無料'),
         note: z.string().optional(),
+        /** いまはサイトのどこにも出していない */
         noticeImage: image().optional(),
         facebook: z.url().optional(),
         instagram: z.url().optional(),
