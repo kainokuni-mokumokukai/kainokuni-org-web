@@ -16,6 +16,8 @@ import laptop from '../assets/hero-bg.jpg';
 import library from '../assets/about-2.jpg';
 import stickers from '../assets/about-3.jpg';
 
+// 検索結果に出る説明文。後ろは切れることがあるので、何の会かを先に書く
+const description = '山梨県甲府市を中心に活動するITコミュニティ「甲斐国もくもく会」です。ITエンジニアやデザイナー、学生などが集まり、プログラミングやWeb制作、読書など、それぞれの作業や勉強をします。参加無料・初心者歓迎、オンライン参加も可能です。';
 const { next: nextEvent, past } = await getEvents();
 const next = nextEvent?.data;
 const photo = (n: number) => {
@@ -28,7 +30,7 @@ const audience = ['ITエンジニア/', 'プログラマー/', 'デザイナー/
 const ways = [[coding, 'プログラミング'], [design, 'Webサイト制作'], [reading, '読書']] as const;
 ---
 
-<Base>
+<Base description={description}>
   <Hero event={next} />
 
   <section class="hello">

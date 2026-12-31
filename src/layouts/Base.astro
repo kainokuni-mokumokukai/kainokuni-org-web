@@ -14,14 +14,15 @@ import logo from '../assets/logo-white.svg';
 import { path, urls } from '../lib/urls';
 
 interface Props {
+  /** 省略するとトップページの題名（会の名前とキャッチフレーズ）になる */
   title?: string;
-  description?: string;
+  description: string;
   /** 共有されたときに出す画像（1200x630）。省略時は共通の画像 */
   image?: string;
 }
-const { title, description = '毎月最終日曜日に開催している山梨のもくもく会', image = path('/og.png') } = Astro.props;
+const { title, description, image = path('/og.png') } = Astro.props;
 const siteName = '甲斐国もくもく会';
-const pageTitle = title ? `${title} | ${siteName}` : siteName;
+const pageTitle = title ? `${title} | ${siteName}` : `${siteName} | 毎月最終日曜日に開催している山梨のもくもく会`;
 const nav = [
   ['当日の流れ', urls.flow],
   ['開催報告', urls.events],
