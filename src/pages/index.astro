@@ -1,9 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import NextAccess from '../components/NextAccess.astro';
-import { terms } from '../data/terms';
 import { eventPhoto, getEvents } from '../lib/events';
-import BigDate from '../components/BigDate.astro';
 import EventCard from '../components/EventCard.astro';
 import Flow from '../components/Flow.astro';
 import Hero from '../components/Hero.astro';
@@ -20,8 +18,6 @@ import stickers from '../assets/about-3.jpg';
 
 const { next: nextEvent, past } = await getEvents();
 const next = nextEvent?.data;
-// 期の最初の回がまだ次回のうちは、開催一覧にその期の見出しが無い
-const termsHeld = terms.filter((t) => past.some((e) => e.data.term === t.number));
 const photo = (n: number) => {
   const e = past.find((e) => e.data.number === n);
   return e && eventPhoto(e.data);
@@ -57,9 +53,7 @@ const ways = [[coding, 'プログラミング'], [design, 'Webサイト制作'],
 
   {next && (
     <div class="card">
-      <NextAccess event={next}>
-        <div slot="date" class="access-date"><BigDate date={next.date} /><p><a href={urls.event(next.number)}>{next.title}</a><br />{next.start}-{next.end}</p></div>
-      </NextAccess>
+      <NextAccess event={next} />
     </div>
   )}
 
@@ -70,7 +64,7 @@ const ways = [[coding, 'プログラミング'], [design, 'Webサイト制作'],
     <ul id="swipe" class="swipe" tabindex="0" aria-label="これまでの回。横にスクロールできます">
       {past.map((e) => <li><EventCard event={e.data} /></li>)}
     </ul>
-    <p class="past-foot"><span class="terms">{termsHeld.map((t) => <a href={urls.term(t.number)}>{t.number}期</a>)}</span><span class="swipe-label" aria-hidden="true">Swipe ▶▶</span><span class="arrows"><button type="button" data-step="-1" aria-controls="swipe" aria-label="新しい回へ">◀</button><button type="button" data-step="1" aria-controls="swipe" aria-label="前の回へ">▶</button></span></p>
+    <p class="past-foot"><a class="button" href={urls.events}>開催一覧を見る</a><span class="swipe-label" aria-hidden="true">Swipe ▶▶</span><span class="arrows"><button type="button" data-step="-1" aria-controls="swipe" aria-label="新しい回へ">◀</button><button type="button" data-step="1" aria-controls="swipe" aria-label="前の回へ">▶</button></span></p>
   </section>
 
   <section class="wide story">
@@ -84,10 +78,6 @@ const ways = [[coding, 'プログラミング'], [design, 'Webサイト制作'],
       <p>また、山梨県内でもくもく会を共同開催いただけるコミュニティ、および活動にご協力いただける個人様や企業様を募集しております。</p>
       </div>
       <Image src={hub} alt="甲斐国もくもく会がハブとなり、県内のコミュニティや参加者をつなぐ図" widths={[450, 900]} sizes="(min-width: 900px) 500px, 100vw" />
-    </div>
-    <div class="together">
-      <h3><span class="keep">各地域で、</span><wbr /><span class="keep">みんなでもくもく会を</span><wbr /><span class="keep">しませんか？</span></h3>
-      <p>山梨県内でコミュニティを運営されている方、私たちと遠隔で、一緒にもくもく会を開催しませんか？<br />詳しくは甲斐国もくもく会 運営まで <a href="mailto:info@kainokuni.org">info@kainokuni.org</a></p>
     </div>
   </section>
 </Base>

@@ -20,8 +20,8 @@ const { event } = Astro.props;
       <Notice event={event} />
     ) : (
       <>
-        <div class="notice-title"><div><h2>次回開催のお知らせ</h2><p>ただいま準備中です</p></div></div>
-        <p class="fee">決まりしだい、connpassと<a href={urls.discord}>Discord</a>でお知らせします。</p>
+        <div class="notice-head"><div><h2>次回開催のお知らせ</h2><p>ただいま準備中です</p></div></div>
+        <p class="notice-text">決まりしだい、connpassと<a href={urls.discord}>Discord</a>でお知らせします。</p>
         <a class="cta" href="https://kainokuni.connpass.com/">connpassを見る</a>
       </>
     )}

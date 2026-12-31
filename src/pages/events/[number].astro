@@ -47,7 +47,7 @@ const image = shared && (await getImage({ ...shared, width: 1200, format: 'jpg' 
         <span class="tag">{e.special ? `次回・${e.special}` : '次回'}</span>
       </div>
       <div class="card"><div class="notice plain"><Notice event={e} plain /></div></div>
-      <div class="card"><NextAccess event={e}><Fragment slot="date" /></NextAccess></div>
+      <div class="card"><NextAccess event={e} dated={false} /></div>
       {event.body?.trim() && <div class="card wide prose-card"><div class="prose"><Content /></div></div>}
       <Flow />
     </>

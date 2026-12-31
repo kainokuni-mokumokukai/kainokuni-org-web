@@ -1,6 +1,8 @@
 ---
 import '@fontsource/m-plus-rounded-1c/400.css';
-import '@fontsource/m-plus-rounded-1c/800.css';
+import '@fontsource/m-plus-rounded-1c/700.css';
+import '@fontsource/nunito/latin-400.css';
+import '@fontsource/nunito/latin-800.css';
 import '@fontsource/roboto/400.css';
 import '@fontsource/roboto/700.css';
 import '@fontsource/noto-sans-jp/400.css';
@@ -22,7 +24,7 @@ const siteName = '甲斐国もくもく会';
 const pageTitle = title ? `${title} | ${siteName}` : siteName;
 const nav = [
   ['当日の流れ', urls.flow],
-  ['これまで', urls.past],
+  ['開催一覧', urls.events],
   ['カレンダー', urls.calendar],
   ['チラシ', urls.flyer],
   ['Discord', urls.discord],
@@ -80,11 +82,19 @@ const analyticsId = 'G-EV6VXDS2TZ';
     </header>
     <main id="main"><slot /></main>
     <footer class="foot">
-      <p class="invite"><b>まずは</b>気軽にのぞきに来てください 😃✨</p>
+      <p class="invite">まずは気軽に<wbr /><span class="keep">のぞきに来てください 😃✨</span></p>
       <p class="actions">{next ? <a class="cta" href={next.connpass}>次回に申し込む</a> : <a class="cta" href="https://kainokuni.connpass.com/">connpassを見る</a>}<a class="cta line" href={urls.discord}>Discordに参加する</a></p>
-      <img src={logo.src} alt="かいのくに もくもく会" width={logo.width} height={logo.height} />
-      <small>アクセス状況を知るため、Cookieを使うGoogleアナリティクスを利用しています（<a href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleによるデータの使用</a>）</small>
-      <small>Copyright © 2024 甲斐国もくもく会. All Rights Reserved.</small>
+      <div class="guide">
+        <img src={logo.src} alt="かいのくに もくもく会" width={logo.width} height={logo.height} />
+        <div>
+          <nav aria-label="フッター">{nav.map(([label, href]) => <a href={href}>{label}</a>)}</nav>
+          <p>お問い合わせ <a href="mailto:info@kainokuni.org">info@kainokuni.org</a></p>
+        </div>
+      </div>
+      <p class="notes">
+        <small>アクセス状況を知るため、Cookieを使うGoogleアナリティクスを利用しています（<a href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleによるデータの使用</a>）</small>
+        <small>Copyright © 2024 <span class="keep">甲斐国もくもく会</span>. All Rights Reserved.</small>
+      </p>
     </footer>
   </body>
 </html>
