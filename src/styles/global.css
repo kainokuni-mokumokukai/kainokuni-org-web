@@ -263,9 +263,12 @@ main > * { min-width: 0; }
 .pager a { display: inline-flex; align-items: center; min-height: 44px; }
 .pager > :last-child { justify-self: end; }
 .not-found { text-align: center; }
-.calendar, .flyer, #hub-events { display: block; width: 100%; border: 0; border-radius: 1rem; background: var(--pale); }
+.calendar, .flyer { display: block; width: 100%; border: 0; border-radius: 1rem; background: var(--pale); }
 .calendar { height: 38rem; }
-#hub-events { min-height: 20rem; }
+@media (max-width: 899px) { .calendar.month { display: none; } .calendar.agenda { height: 24rem; } }
+@media (min-width: 900px) { .calendar.agenda { display: none; } }
+.add-note { margin-top: var(--s3); text-align: center; text-wrap: balance; word-break: auto-phrase; }
+.add-note + .more { margin-top: var(--s1); }
 .flyer { max-width: 47.5rem; margin-inline: auto; aspect-ratio: 1 / 1.4143; }
 .discord p:not(.say, .more) { max-width: 40rem; margin: 0 auto var(--s2); }
 .shot { max-width: min(100%, 60rem); margin: var(--s4) auto 0; border-radius: 1rem; }
