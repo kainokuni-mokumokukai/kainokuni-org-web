@@ -1,30 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
 const id = 'c_e758a0abf298043a27296b3eef7567de8a1b43dbb4853434e924f0e17ba77548@group.calendar.google.com';
-const embed = `https://calendar.google.com/calendar/embed?${new URLSearchParams({ src: id, ctz: 'Asia/Tokyo', hl: 'ja', color: '#990066' })}`;
+const embed = (mode: 'MONTH' | 'AGENDA') => `https://calendar.google.com/calendar/embed?${new URLSearchParams({ src: id, ctz: 'Asia/Tokyo', hl: 'ja', color: '#990066', mode })}`;
 const add = `https://calendar.google.com/calendar/?${new URLSearchParams({ cid: id })}`;
 ---
 
 <Base title="開催日カレンダー" description="甲斐国もくもく会の開催日カレンダー">
   <div class="page-head"><h1>開催日カレンダー</h1></div>
   <div class="card wide">
-    <iframe class="calendar" src={embed} title="開催日カレンダー" loading="lazy"></iframe>
+    {/* 狭い画面の月表示は予定の題名が切れるので、予定リストにする。隠した方は lazy なので読み込まれない */}
+    <iframe class="calendar agenda" src={embed('AGENDA')} title="開催日の一覧" loading="lazy"></iframe>
+    <iframe class="calendar month" src={embed('MONTH')} title="開催日カレンダー" loading="lazy"></iframe>
+    <p class="add-note">これからの開催日が、自分のカレンダーにも表示されます。</p>
     <p class="more"><a class="cta" href={add}>Google カレンダーに追加</a></p>
   </div>
-  <div class="card wide">
-    <h2>イベント情報</h2>
-    <iframe
-      id="hub-events"
-      src="https://hub.yamanashi.dev/widget/groups/kainokuni/events?limit=5"
-      title="甲斐国もくもく会 イベント情報"></iframe>
-  </div>
 </Base>
-
-<script>
-  const frame = document.querySelector<HTMLIFrameElement>('#hub-events');
-  window.addEventListener('message', (e) => {
-    if (!frame || e.source !== frame.contentWindow || e.data?.type !== 'yamanashi-hub:widget-resize') return;
-    const h = e.data.height;
-    if (typeof h === 'number' && Number.isFinite(h) && h >= 0) frame.style.height = `${h}px`;
-  });
-</script>

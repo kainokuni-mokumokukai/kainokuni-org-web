@@ -5,9 +5,8 @@ export const path = (p: string) => `${base}${p}`;
 export const urls = {
   home: path('/'),
   flow: path('/#flow'),
-  past: path('/#past'),
   events: path('/events/'),
-  /** 開催一覧の中の、その期の見出し */
+  /** 開催報告のページの中の、その期の見出し */
   term: (number: number) => path(`/events/#term-${number}`),
   event: (number: number) => path(`/events/${number}/`),
   calendar: path('/calendar/'),

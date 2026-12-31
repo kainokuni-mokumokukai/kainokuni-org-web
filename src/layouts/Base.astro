@@ -1,6 +1,8 @@
 ---
 import '@fontsource/m-plus-rounded-1c/400.css';
-import '@fontsource/m-plus-rounded-1c/800.css';
+import '@fontsource/m-plus-rounded-1c/700.css';
+import '@fontsource/nunito/latin-400.css';
+import '@fontsource/nunito/latin-800.css';
 import '@fontsource/roboto/400.css';
 import '@fontsource/roboto/700.css';
 import '@fontsource/noto-sans-jp/400.css';
@@ -12,17 +14,18 @@ import logo from '../assets/logo-white.svg';
 import { path, urls } from '../lib/urls';
 
 interface Props {
+  /** 省略するとトップページの題名（会の名前とキャッチフレーズ）になる */
   title?: string;
-  description?: string;
+  description: string;
   /** 共有されたときに出す画像（1200x630）。省略時は共通の画像 */
   image?: string;
 }
-const { title, description = '毎月最終日曜日に開催している山梨のもくもく会', image = path('/og.png') } = Astro.props;
+const { title, description, image = path('/og.png') } = Astro.props;
 const siteName = '甲斐国もくもく会';
-const pageTitle = title ? `${title} | ${siteName}` : siteName;
+const pageTitle = title ? `${title} | ${siteName}` : `${siteName} | 毎月最終日曜日に開催している山梨のもくもく会`;
 const nav = [
   ['当日の流れ', urls.flow],
-  ['これまで', urls.past],
+  ['開催報告', urls.events],
   ['カレンダー', urls.calendar],
   ['チラシ', urls.flyer],
   ['Discord', urls.discord],
@@ -80,11 +83,19 @@ const analyticsId = 'G-EV6VXDS2TZ';
     </header>
     <main id="main"><slot /></main>
     <footer class="foot">
-      <p class="invite"><b>まずは</b>気軽にのぞきに来てください 😃✨</p>
+      <p class="invite">まずは気軽に<wbr /><span class="keep">のぞきに来てください 😃✨</span></p>
       <p class="actions">{next ? <a class="cta" href={next.connpass}>次回に申し込む</a> : <a class="cta" href="https://kainokuni.connpass.com/">connpassを見る</a>}<a class="cta line" href={urls.discord}>Discordに参加する</a></p>
-      <img src={logo.src} alt="かいのくに もくもく会" width={logo.width} height={logo.height} />
-      <small>アクセス状況を知るため、Cookieを使うGoogleアナリティクスを利用しています（<a href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleによるデータの使用</a>）</small>
-      <small>Copyright © 2024 甲斐国もくもく会. All Rights Reserved.</small>
+      <div class="guide">
+        <img src={logo.src} alt="かいのくに もくもく会" width={logo.width} height={logo.height} />
+        <div>
+          <nav aria-label="フッター">{nav.map(([label, href]) => <a href={href}>{label}</a>)}</nav>
+          <p>お問い合わせ <a href="mailto:info@kainokuni.org">info@kainokuni.org</a></p>
+        </div>
+      </div>
+      <p class="notes">
+        <small>アクセス状況を知るため、Cookieを使うGoogleアナリティクスを利用しています（<a href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleによるデータの使用</a>）</small>
+        <small>Copyright © 2024 <span class="keep">甲斐国もくもく会</span>. All Rights Reserved.</small>
+      </p>
     </footer>
   </body>
 </html>

@@ -9,9 +9,9 @@ const { year, day, week } = dateParts(date);
 const [m, d] = day.split('.');
 
 // 「2027」の見た目の幅と左端を、下の「01」にそろえる。数字の形は月ごとに違うので、
-// 日付の書体（M PLUS Rounded 1c）の数字0〜9の字幅と左右の余白から計算する（1em = 1000）
-const bold = { advance: 650, left: [31, 93, 62, 62, 0, 78, 31, 62, 31, 31], right: [25, 181, 71, 71, 40, 56, 40, 56, 25, 40] }; // 800
-const regular = { advance: 620, left: [46, 109, 78, 78, 0, 93, 46, 62, 46, 46], right: [41, 213, 73, 73, 41, 73, 41, 57, 41, 41] }; // 400
+// 日付の書体（Nunito）の数字0〜9の字幅と左右の余白から計算する（1em = 1000）
+const bold = { advance: 600, left: [31, 78, 46, 31, 15, 46, 31, 31, 31, 31], right: [21, 21, 37, 37, 6, 21, 21, 37, 21, 37] }; // 800
+const regular = { advance: 600, left: [46, 109, 62, 46, 46, 78, 62, 46, 46, 46], right: [37, 68, 53, 68, 21, 37, 37, 53, 37, 53] }; // 400
 const left = (s: string, f: typeof bold) => f.left[Number(s[0])]!;
 const inkWidth = (s: string, f: typeof bold) => f.advance * s.length - left(s, f) - f.right[Number(s.at(-1))]!;
 const y = String(year);

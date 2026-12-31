@@ -12,4 +12,4 @@ const { event: e } = Astro.props;
 const photo = eventPhoto(e);
 ---
 
-<a class="event-card" href={urls.event(e.number)}>{photo ? <Image src={photo} alt="" width={320} height={220} fit="cover" /> : <img class="no-photo" src={icon.src} alt="" width="320" height="220" />}<b>#{e.number}</b><span>{formatDate(e.date)}</span><span>{e.title}</span></a>
+<a class="event-card" href={urls.event(e.number)}>{photo ? <Image src={photo} alt="" width={320} height={220} fit="cover" /> : <img class="no-photo" src={icon.src} alt="" width="320" height="220" />}<b>#{e.number}{e.special && <span class="tag">{e.special}</span>}</b><span>{formatDate(e.date)}</span><span>{e.title}</span></a>

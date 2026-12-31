@@ -1,9 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import NextAccess from '../components/NextAccess.astro';
-import { terms } from '../data/terms';
 import { eventPhoto, getEvents } from '../lib/events';
-import BigDate from '../components/BigDate.astro';
 import EventCard from '../components/EventCard.astro';
 import Flow from '../components/Flow.astro';
 import Hero from '../components/Hero.astro';
@@ -18,10 +16,10 @@ import laptop from '../assets/hero-bg.jpg';
 import library from '../assets/about-2.jpg';
 import stickers from '../assets/about-3.jpg';
 
+// 検索結果に出る説明文。後ろは切れることがあるので、何の会かを先に書く
+const description = '山梨県甲府市を中心に活動するITコミュニティ「甲斐国もくもく会」です。ITエンジニアやデザイナー、学生などが集まり、プログラミングやWeb制作、読書など、それぞれの作業や勉強をします。参加無料・初心者歓迎、オンライン参加も可能です。';
 const { next: nextEvent, past } = await getEvents();
 const next = nextEvent?.data;
-// 期の最初の回がまだ次回のうちは、開催一覧にその期の見出しが無い
-const termsHeld = terms.filter((t) => past.some((e) => e.data.term === t.number));
 const photo = (n: number) => {
   const e = past.find((e) => e.data.number === n);
   return e && eventPhoto(e.data);
@@ -32,7 +30,7 @@ const audience = ['ITエンジニア/', 'プログラマー/', 'デザイナー/
 const ways = [[coding, 'プログラミング'], [design, 'Webサイト制作'], [reading, '読書']] as const;
 ---
 
-<Base>
+<Base description={description}>
   <Hero event={next} />
 
   <section class="hello">
@@ -51,15 +49,13 @@ const ways = [[coding, 'プログラミング'], [design, 'Webサイト制作'],
     <ul class="ways">{ways.map(([img, label]) => <li><Image src={img} alt="" width={400} /><span><b>{label}</b>に</span></li>)}</ul>
     <div class="merits">
       <Image src={laptop} alt="" widths={[600, 1200]} sizes="(min-width: 900px) 560px, 100vw" />
-      <ul><li>みんなで集まると集中しやすい！</li><li>勉強・作業の習慣づくりに！</li><li>新しい発見や情報の共有も！</li></ul>
+      <ul class="checks"><li>みんなで集まると集中しやすい！</li><li>勉強・作業の習慣づくりに！</li><li>新しい発見や情報の共有も！</li></ul>
     </div>
   </section>
 
   {next && (
     <div class="card">
-      <NextAccess event={next}>
-        <div slot="date" class="access-date"><BigDate date={next.date} /><p><a href={urls.event(next.number)}>{next.title}</a><br />{next.start}-{next.end}</p></div>
-      </NextAccess>
+      <NextAccess event={next} />
     </div>
   )}
 
@@ -70,7 +66,7 @@ const ways = [[coding, 'プログラミング'], [design, 'Webサイト制作'],
     <ul id="swipe" class="swipe" tabindex="0" aria-label="これまでの回。横にスクロールできます">
       {past.map((e) => <li><EventCard event={e.data} /></li>)}
     </ul>
-    <p class="past-foot"><span class="terms">{termsHeld.map((t) => <a href={urls.term(t.number)}>{t.number}期</a>)}</span><span class="swipe-label" aria-hidden="true">Swipe ▶▶</span><span class="arrows"><button type="button" data-step="-1" aria-controls="swipe" aria-label="新しい回へ">◀</button><button type="button" data-step="1" aria-controls="swipe" aria-label="前の回へ">▶</button></span></p>
+    <p class="past-foot"><a class="button" href={urls.events}>開催報告を見る</a><span class="swipe-label" aria-hidden="true">Swipe ▶▶</span><span class="arrows"><button type="button" data-step="-1" aria-controls="swipe" aria-label="新しい回へ">◀</button><button type="button" data-step="1" aria-controls="swipe" aria-label="前の回へ">▶</button></span></p>
   </section>
 
   <section class="wide story">
@@ -84,10 +80,6 @@ const ways = [[coding, 'プログラミング'], [design, 'Webサイト制作'],
       <p>また、山梨県内でもくもく会を共同開催いただけるコミュニティ、および活動にご協力いただける個人様や企業様を募集しております。</p>
       </div>
       <Image src={hub} alt="甲斐国もくもく会がハブとなり、県内のコミュニティや参加者をつなぐ図" widths={[450, 900]} sizes="(min-width: 900px) 500px, 100vw" />
-    </div>
-    <div class="together">
-      <h3><span class="keep">各地域で、</span><wbr /><span class="keep">みんなでもくもく会を</span><wbr /><span class="keep">しませんか？</span></h3>
-      <p>山梨県内でコミュニティを運営されている方、私たちと遠隔で、一緒にもくもく会を開催しませんか？<br />詳しくは甲斐国もくもく会 運営まで <a href="mailto:info@kainokuni.org">info@kainokuni.org</a></p>
     </div>
   </section>
 </Base>

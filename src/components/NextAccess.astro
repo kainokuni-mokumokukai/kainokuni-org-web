@@ -1,24 +1,32 @@
 ---
-import { formatDate } from '../lib/date';
+import { dateParts } from '../lib/date';
 import type { EventData } from '../lib/events';
 
 interface Props {
   event: EventData;
 }
 const { event: e } = Astro.props;
+const { day, week } = dateParts(e.date);
+const [month, date] = day.split('.').map(Number);
+const when = `${month}月${date}日(${week}) ${e.start}-${e.end}`;
 const map = (q: string) => `https://maps.google.com/maps?${new URLSearchParams({ q, z: '16', hl: 'ja', output: 'embed' })}`;
+const mapLink = (query: string) => `https://www.google.com/maps/search/?${new URLSearchParams({ api: '1', query })}`;
 ---
 
 <section id="access">
   <h2>{e.venues.length > 0 ? '次回の会場' : '次回の開催'}</h2>
-  <slot name="date"><p>{formatDate(e.date)} {e.start}-{e.end}</p></slot>
+  {/* 日時は、1会場なら会場名の下、それ以外は最初に1回だけ */}
+  {e.venues.length !== 1 && <p>{when}</p>}
   {e.venues.map((v) => (
     <div class="access">
       <p>
-        <strong>{v.area}会場</strong><br />
-        {v.url ? <a href={v.url}>{v.name}</a> : v.name} {v.room && <span class="keep">{v.room}</span>}
+        <strong class="place">{v.area}</strong>
+        <b class="venue">{v.url ? <a href={v.url}>{v.name}</a> : v.name}</b>
+        {v.room}
       </p>
+      {e.venues.length === 1 && <p>{when}</p>}
       <iframe src={map(v.map ?? v.name)} title={`${v.name}の地図`} loading="lazy"></iframe>
+      <a class="button" href={mapLink(v.map ?? v.name)}>Googleマップで開く</a>
     </div>
   ))}
 </section>

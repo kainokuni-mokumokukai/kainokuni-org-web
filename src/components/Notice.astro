@@ -1,51 +1,34 @@
 ---
-import { Image } from 'astro:assets';
-import facebook from '../assets/sns-facebook.svg';
-import instagram from '../assets/sns-instagram.svg';
-import x from '../assets/sns-x.svg';
 import type { EventData } from '../lib/events';
 import BigDate from './BigDate.astro';
+import SnsLinks from './SnsLinks.astro';
 
 interface Props {
   event: EventData;
-  /** 題名を見出しに出しているページでは true。題名と丸いバッジを省く */
-  plain?: boolean;
 }
-const { event: e, plain = false } = Astro.props;
+const { event: e } = Astro.props;
 const online = e.venues.length === 0 ? 'オンライン開催' : e.online && 'オンライン参加可能';
-const [venue] = e.venues;
-const places = [...e.venues.map((v) => v.area), ...(e.online || e.venues.length === 0 ? ['オンライン'] : [])];
-const share = `https://x.com/intent/tweet?${new URLSearchParams({
-  text: `${e.title} (${places.join('/')})`,
-  url: e.connpass,
-  hashtags: '甲斐国もくもく会',
-})}`;
 ---
 
-{/* 地域は、1会場なら丸いバッジ、複数なら会場ごとのラベルで示す */}
-{!plain && e.venues.length === 1 && <p class="area">{venue!.area}</p>}
-{plain ? (
-  e.noticeImage && <Image class="notice-image" src={e.noticeImage} alt="" widths={[240, 480]} sizes="240px" loading="eager" />
-) : (
-  <div class="notice-title">
-    {e.noticeImage && <Image src={e.noticeImage} alt="" widths={[120, 240]} sizes="96px" loading="eager" />}
-    <div>
-      <h2>次回開催のお知らせ</h2>
-      <p>{e.title}</p>
-      {e.special && <span class="tag">{e.special}</span>}
-    </div>
+<div class="notice-head">
+  <div>
+    <h2>次回開催のお知らせ</h2>
+    <p>{e.title}</p>
+    {e.special && <span class="tag">{e.special}</span>}
   </div>
-)}
+  <SnsLinks event={e} />
+</div>
 <BigDate date={e.date} />
-<p class="time">{e.start}-{e.end}{e.open && <> (開場 {e.open})</>}</p>
-<ul class="places">
-  {e.venues.map((v) => <li>{(plain || e.venues.length > 1) && <span class="tag">{v.area}</span>} <a href="#access">{v.name}</a>{v.room && <span class="keep"> {v.room}</span>}</li>)}
-</ul>
-<p class="fee">{[`参加費 ${e.fee}`, online].filter(Boolean).join(' / ')}{e.note && <><br />{e.note}</>}</p>
+<dl class="facts">
+  <div><dt>時間</dt><dd><b class="hours">{e.start}-{e.end}</b>{e.open && <>{' '}<span class="keep">(開場 {e.open})</span></>}</dd></div>
+  <div>
+    <dt>場所</dt>
+    <dd>
+      {e.venues.map((v) => <p><strong class="place">{v.area}</strong><a href="#access">{v.name}</a>{v.room}</p>)}
+      {online && <p>{online}</p>}
+    </dd>
+  </div>
+  <div><dt>参加費</dt><dd>{e.fee}</dd></div>
+</dl>
+{e.note && <p class="notice-text">{e.note}</p>}
 <a class="cta" href={e.connpass}>申し込みはこちら</a>
-{/* どれも次回のお知らせへのリンクなので、会場ではなくここに置く */}
-<p class="sns">
-  {e.facebook && <a href={e.facebook}><img src={facebook.src} alt="Facebookのイベントページ" width="32" height="32" /></a>}
-  <a href={share}><img src={x.src} alt="Xでシェア" width="32" height="32" /></a>
-  {e.instagram && <a href={e.instagram}><img src={instagram.src} alt="Instagram" width="32" height="32" /></a>}
-</p>

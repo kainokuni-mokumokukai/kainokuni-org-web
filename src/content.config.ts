@@ -4,7 +4,7 @@ import { z } from 'astro/zod';
 
 const time = z.string().regex(/^\d{1,2}:\d{2}$/, '"13:30" の形で書いてください');
 
-/** 1回の開催につき1ファイル。告知から開催報告まで、同じファイルとURL（/events/<番号>/）を使い続ける */
+/** 1回の開催につき1ファイル。告知から開催報告まで同じファイルを使い、ページ（/events/<番号>/）は開催が終わってからできる */
 const events = defineCollection({
   loader: glob({ pattern: '*/index.md', base: './src/content/events' }),
   schema: ({ image }) =>
@@ -43,6 +43,7 @@ const events = defineCollection({
         online: z.boolean().default(true),
         fee: z.string().default('無料'),
         note: z.string().optional(),
+        /** いまはサイトのどこにも出していない */
         noticeImage: image().optional(),
         facebook: z.url().optional(),
         instagram: z.url().optional(),

@@ -3,31 +3,25 @@ import { Image } from 'astro:assets';
 import EventCard from '../../components/EventCard.astro';
 import { terms } from '../../data/terms';
 import Base from '../../layouts/Base.astro';
-import { formatDate } from '../../lib/date';
 import { getEvents } from '../../lib/events';
 import { urls } from '../../lib/urls';
 
-const { next, past } = await getEvents();
+const { past } = await getEvents();
 const groups = terms.map((term) => ({ term, events: past.filter((e) => e.data.term === term.number) })).filter((g) => g.events.length > 0);
 ---
 
-<Base title="開催一覧" description="これまでに開催した甲斐国もくもく会の一覧">
+<Base title="開催報告" description="これまでに開催した甲斐国もくもく会の一覧">
   <div class="page-head">
-    <h1>開催一覧</h1>
+    <h1>開催報告</h1>
     <nav class="terms" aria-label="期">{groups.map(({ term }) => <a href={urls.term(term.number)}>{term.number}期</a>)}</nav>
   </div>
-  {next && (
-    <a class="card wide next-link" href={urls.event(next.data.number)}><span class="tag">次回</span><b>{formatDate(next.data.date)}</b><span>{next.data.title}</span></a>
-  )}
   {groups.map(({ term, events }) => (
     <section class="card wide term" id={`term-${term.number}`}>
-      <div class="term-title">
-        <h2>{term.number}期 <small>{term.start} - {term.end}</small></h2>
-        {term.lookback && (
-          <a class="lookback" href={term.lookback.url}><Image src={term.lookback.cover} alt="" width={320} /><span><span class="keep">{term.number}期</span> <span class="keep">活動ふりかえり</span><span class="keep">資料を見る</span></span></a>
-        )}
-      </div>
+      <h2>{term.number}期 <small>{term.start} - {term.end}</small></h2>
       <ul class="event-grid">{events.map((e) => <li><EventCard event={e.data} /></li>)}</ul>
+      {term.lookback && (
+        <p class="term-foot"><a class="lookback" href={term.lookback.url}><Image src={term.lookback.cover} alt="" width={320} /><span><span class="keep">{term.number}期</span> <span class="keep">活動ふりかえり</span><span class="keep">資料を見る</span></span></a></p>
+      )}
     </section>
   ))}
 </Base>

@@ -1,12 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
-const flyer = 'https://www.canva.com/design/DAGQJyvVuAw/trWejJkwGZkcKSmKxbuaNQ/view';
+const flyer = 'https://www.canva.com/design/DAGQJyvVuAw/trWejJkwGZkcKSmKxbuaNQ/view?embed';
 ---
 
 <Base title="案内チラシ" description="甲斐国もくもく会の案内チラシ">
   <div class="page-head"><h1>案内チラシ</h1></div>
   <div class="card wide">
-    <iframe class="flyer" src={`${flyer}?embed`} title="甲斐国もくもく会 A4チラシ" loading="lazy" allowfullscreen></iframe>
-    <p class="more"><a class="cta" href={flyer}>Canvaでチラシを開く</a></p>
+    <iframe class="flyer" src={flyer} title="甲斐国もくもく会 A4チラシ" loading="lazy" allowfullscreen></iframe>
   </div>
 </Base>
