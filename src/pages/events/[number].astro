@@ -35,7 +35,7 @@ const image = e.slides && (await getImage({ src: e.slides.cover, width: 1200, fo
   <Base title={number ? `${number} ${e.title}` : e.title} description={description} image={image}>
     <nav class="wide pager" aria-label="前後の回">
       {older ? <a href={urls.event(older.data.number)} rel="prev">◀ #{older.data.number}</a> : <span></span>}
-      <a href={urls.events}>開催一覧</a>
+      <a href={urls.events}>開催報告</a>
       {newer ? <a href={urls.event(newer.data.number)} rel="next">#{newer.data.number} ▶</a> : <span></span>}
     </nav>
     <EventReport event={event} number={number} />

@@ -10,9 +10,9 @@ const { past } = await getEvents();
 const groups = terms.map((term) => ({ term, events: past.filter((e) => e.data.term === term.number) })).filter((g) => g.events.length > 0);
 ---
 
-<Base title="開催一覧" description="これまでに開催した甲斐国もくもく会の一覧">
+<Base title="開催報告" description="これまでに開催した甲斐国もくもく会の一覧">
   <div class="page-head">
-    <h1>開催一覧</h1>
+    <h1>開催報告</h1>
     <nav class="terms" aria-label="期">{groups.map(({ term }) => <a href={urls.term(term.number)}>{term.number}期</a>)}</nav>
   </div>
   {groups.map(({ term, events }) => (

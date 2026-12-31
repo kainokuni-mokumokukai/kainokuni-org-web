@@ -8,7 +8,7 @@
   --pale: #e9f2f4; /* ページの地 */
   --yellow: #f4ff5e; /* 見出しの文字とマーカー、ステッカーだけに使う。ボタンなどの面には使わない */
   --round: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', sans-serif; /* 投稿と同じ丸ゴシック。大きな見出しだけに使う */
-  --date: Nunito, var(--round); /* 大きな日付、開催報告の開催日、開催一覧の期の見出し、当日の流れの時間、回の番号の数字に使う。「日」「期」などの漢字は丸ゴシックになる */
+  --date: Nunito, var(--round); /* 大きな日付、各回の開催日、開催報告の期の見出し、当日の流れの時間、回の番号の数字に使う。「日」「期」などの漢字は丸ゴシックになる */
   --font: Roboto, 'Noto Sans JP', 'Hiragino Sans', sans-serif;
 
   /* 文字は6段階、余白は5段階だけ */

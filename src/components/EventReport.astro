@@ -28,7 +28,7 @@ const slideId = d.slides?.url.split('/').pop()?.split('-')[0];
       </ul>
     </header>
     <a class="button" href={d.connpass}>connpassのイベントページ</a>
-    <div class="prose">{d.status === 'pending' ? <p class="pending">開催レポート準備中</p> : <Content />}</div>
+    <div class="prose">{d.status === 'pending' ? <p class="pending">開催報告準備中</p> : <Content />}</div>
     {d.talks.length > 0 && (
       <div>
         <h2>LT登壇者</h2>
