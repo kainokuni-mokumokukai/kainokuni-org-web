@@ -74,9 +74,10 @@ main > * { min-width: 0; }
 /* 年は月の真上に置く。幅は BigDate.astro で月の数字にそろえている */
 .big-date small { justify-self: start; margin-bottom: -0.6em; font-weight: 400; line-height: 1; }
 .big-date b { font-size: 1.3em; }
-/* 曜日の丸は月の数字と同じ高さ。overflow: hidden で丸の下端が基線になり、数字の下とそろう */
-.big-date i { --d: 1.62em; display: inline-block; overflow: hidden; width: var(--d); height: var(--d); margin-left: 0.35em; border-radius: 50%; background: var(--teal); color: #fff; font-size: 0.45em; font-style: normal; line-height: var(--d); text-align: center; }
-.big-date i.sun { background: #d92b2b; }
+/* 曜日の丸は日付の数字と同じ高さ。overflow: hidden で丸の下端が基線になり、数字の下とそろう */
+.big-date i, .event-date i { --d: 1.62em; display: inline-block; overflow: hidden; width: var(--d); height: var(--d); margin-left: 0.35em; border-radius: 50%; background: var(--teal); color: #fff; font-size: 0.45em; font-style: normal; line-height: var(--d); text-align: center; }
+.big-date i.sun, .event-date i.sun { background: #d92b2b; }
+.big-date i.sat, .event-date i.sat { background: #1f62c9; }
 .cta { display: block; width: 100%; padding: var(--s2); border: 2px solid var(--brand); border-radius: 99px; background: var(--brand); color: #fff; font-size: var(--t3); font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; }
 .cta:hover { border-color: var(--brand-dark); background: var(--brand-dark); }
 .cta.line { background: #fff; color: var(--brand); }
@@ -225,8 +226,8 @@ main > * { min-width: 0; }
 .lookback { display: flex; width: fit-content; gap: var(--s2); align-items: center; line-height: 1.6; }
 .lookback img { flex: none; width: 9rem; border-radius: var(--s1); }
 .event-date { font-family: var(--date); font-weight: 700; line-height: 1.4; }
-.event-date span { font-family: var(--font); }
 .event-date b { font-size: var(--t4); }
+.event-date i { --d: 1.55em; font-size: calc(var(--t4) * 0.47); }
 .more { width: min(100%, 24rem); margin: var(--s3) auto 0; }
 .term { scroll-margin-top: var(--s2); }
 .card.term h2 { width: auto; min-width: 0; margin: 0 0 var(--s3); padding: 0; background: none; color: var(--brand); font-family: var(--date); font-size: var(--t4); text-align: left; }
