@@ -211,7 +211,8 @@ main > * { min-width: 0; }
 .foot .cta { border-color: #fff; font-size: 1.125rem; }
 .foot .cta.line:hover { border-color: var(--brand-pale); }
 .guide { display: grid; gap: var(--s2); justify-items: center; width: 100%; max-width: 68rem; padding-top: var(--s4); border-top: 1px solid rgb(255 255 255 / 0.35); }
-.guide img { width: 9rem; }
+.logo img { display: block; width: 9rem; }
+.logo:hover { opacity: 0.8; }
 .guide > div { display: grid; gap: var(--s1); justify-items: center; }
 .guide nav { display: flex; gap: 0.75rem; font-size: clamp(0.8125rem, 3.6vw, 1rem); white-space: nowrap; }
 @media (max-width: 359px) { .guide nav { gap: 0.5rem; letter-spacing: -0.06em; } }
