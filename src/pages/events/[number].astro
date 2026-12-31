@@ -2,16 +2,14 @@
 import { getImage } from 'astro:assets';
 import EventReport from '../../components/EventReport.astro';
 import Base from '../../layouts/Base.astro';
-import Redirect from '../../layouts/Redirect.astro';
 import { formatDate } from '../../lib/date';
 import { getEvents, type Event } from '../../lib/events';
 import { urls } from '../../lib/urls';
 
 export async function getStaticPaths() {
-  const { next, past } = await getEvents();
-  const page = (event: Event, props = {}) => ({ params: { number: String(event.data.number) }, props: { event, ...props } });
-  // 次回の案内はトップにあるので、開催が終わるまではトップへ移す。終わると同じURLが開催報告になる
-  return [...(next ? [page(next)] : []), ...past.map((event, i) => page(event, { newer: past[i - 1], older: past[i + 1] }))];
+  // 次回の案内はトップにあるので、ページは開催が終わってから作る
+  const { past } = await getEvents();
+  return past.map((event, i) => ({ params: { number: String(event.data.number) }, props: { event, newer: past[i - 1], older: past[i + 1] } }));
 }
 interface Props {
   event: Event;
@@ -20,7 +18,6 @@ interface Props {
 }
 const { event, newer, older } = Astro.props;
 const e = event.data;
-const isNext = e.status === 'next';
 // 出張版などは題名に番号が無く、同じ題名の回もあるので、番号を添える
 const number = new RegExp(`#${e.number}(?!\\d)`).test(e.title) ? undefined : `#${e.number}`;
 const place = e.venues.map((v) => `${v.area}会場：${v.name}`).join('、') || 'オンライン開催';
@@ -29,19 +26,15 @@ const description = `${formatDate(e.date)} ${place}。${e.status === 'pending' ?
 const image = e.slides && (await getImage({ src: e.slides.cover, width: 1200, format: 'jpg' })).src;
 ---
 
-{isNext ? (
-  <Redirect to={urls.home} label="次回の案内" />
-) : (
-  <Base title={number ? `${number} ${e.title}` : e.title} description={description} image={image}>
-    <div class="wide pager">
-      <a class="back" href={urls.events} aria-label="開催報告の一覧へ戻る">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8H2.5M7.5 2.8 2.3 8l5.2 5.2" /></svg>開催報告
-      </a>
-      <nav class="terms" aria-label="前後の回">
-        {older && <a href={urls.event(older.data.number)} rel="prev">◀ #{older.data.number}</a>}
-        {newer && <a href={urls.event(newer.data.number)} rel="next">#{newer.data.number} ▶</a>}
-      </nav>
-    </div>
-    <EventReport event={event} number={number} />
-  </Base>
-)}
+<Base title={number ? `${number} ${e.title}` : e.title} description={description} image={image}>
+  <div class="wide pager">
+    <a class="back" href={urls.events} aria-label="開催報告の一覧へ戻る">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8H2.5M7.5 2.8 2.3 8l5.2 5.2" /></svg>開催報告
+    </a>
+    <nav class="terms" aria-label="前後の回">
+      {older && <a href={urls.event(older.data.number)} rel="prev">◀ #{older.data.number}</a>}
+      {newer && <a href={urls.event(newer.data.number)} rel="next">#{newer.data.number} ▶</a>}
+    </nav>
+  </div>
+  <EventReport event={event} number={number} />
+</Base>
