@@ -10,4 +10,4 @@ const { date, time } = Astro.props;
 const { year, day, week } = dateParts(date);
 ---
 
-<time class="event-date" datetime={time ? `${isoDate(date)}T${time}+09:00` : isoDate(date)}>{year}.<b>{day}</b><span>({week})</span></time>
+<time class="event-date" datetime={time ? `${isoDate(date)}T${time}+09:00` : isoDate(date)}>{year}.<b>{day}</b><i class:list={{ sun: week === '日', sat: week === '土' }}>{week}</i></time>

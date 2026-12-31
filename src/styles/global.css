@@ -7,7 +7,7 @@
   --teal: #2a7688; /* 投稿の青緑を、白や黄色の文字が読めるよう少し濃くした。見出しと最下部だけに敷く */
   --pale: #e9f2f4; /* ページの地 */
   --yellow: #f4ff5e; /* 見出しの文字とマーカー、ステッカーだけに使う。ボタンなどの面には使わない */
-  --round: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', sans-serif; /* 投稿と同じ丸ゴシック。大きな見出しだけに使う */
+  --round: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', sans-serif; /* 投稿と同じ丸ゴシック。見出しと、当日の流れの項目名に使う */
   --date: Nunito, var(--round); /* 大きな日付、各回の開催日、開催報告の期の見出し、当日の流れの時間、回の番号の数字に使う。「日」「期」などの漢字は丸ゴシックになる */
   --font: Roboto, 'Noto Sans JP', 'Hiragino Sans', sans-serif;
 
@@ -74,9 +74,10 @@ main > * { min-width: 0; }
 /* 年は月の真上に置く。幅は BigDate.astro で月の数字にそろえている */
 .big-date small { justify-self: start; margin-bottom: -0.6em; font-weight: 400; line-height: 1; }
 .big-date b { font-size: 1.3em; }
-/* 曜日の丸は月の数字と同じ高さ。overflow: hidden で丸の下端が基線になり、数字の下とそろう */
-.big-date i { --d: 1.62em; display: inline-block; overflow: hidden; width: var(--d); height: var(--d); margin-left: 0.35em; border-radius: 50%; background: var(--teal); color: #fff; font-size: 0.45em; font-style: normal; line-height: var(--d); text-align: center; }
-.big-date i.sun { background: #d92b2b; }
+/* 曜日の丸は日付の数字と同じ高さ。overflow: hidden で丸の下端が基線になり、数字の下とそろう */
+.big-date i, .event-date i { --d: 1.62em; display: inline-block; overflow: hidden; width: var(--d); height: var(--d); margin-left: 0.35em; border-radius: 50%; background: var(--teal); color: #fff; font-size: 0.45em; font-style: normal; line-height: var(--d); text-align: center; }
+.big-date i.sun, .event-date i.sun { background: #d92b2b; }
+.big-date i.sat, .event-date i.sat { background: #1f62c9; }
 .cta { display: block; width: 100%; padding: var(--s2); border: 2px solid var(--brand); border-radius: 99px; background: var(--brand); color: #fff; font-size: var(--t3); font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; }
 .cta:hover { border-color: var(--brand-dark); background: var(--brand-dark); }
 .cta.line { background: #fff; color: var(--brand); }
@@ -149,10 +150,13 @@ main > * { min-width: 0; }
 
 /* 4枚目: 当日の流れ */
 .flow { display: grid; gap: var(--s3); }
-.flow li { position: relative; padding-left: var(--s3); }
-.flow li::before { content: ''; position: absolute; left: 0; top: 0.5rem; width: 0.75rem; height: 0.75rem; border: 3px solid var(--brand); border-radius: 50%; }
-.flow li:not(:last-child)::after { content: ''; position: absolute; left: calc(0.375rem - 1px); top: 1.5rem; bottom: -1.75rem; border-left: 2px dotted var(--brand); }
+/* 丸の中心を時刻の中心に、点線を丸の中心にそろえる */
+.flow li { --o: 1.125rem; --top: 0.25rem; position: relative; padding-left: var(--s3); }
+.flow li::before { content: ''; position: absolute; left: 0; top: var(--top); box-sizing: border-box; width: var(--o); height: var(--o); border: 3px solid var(--brand); border-radius: 50%; }
+.flow li:not(:last-child)::after { content: ''; position: absolute; left: calc(var(--o) / 2 - 1px); top: calc(var(--top) + var(--o)); bottom: calc(-1 * (var(--s3) + var(--top))); border-left: 2px dotted var(--brand); }
 .flow b { margin-right: var(--s1); color: var(--brand); font-family: var(--date); font-size: var(--t3); }
+/* 漢字は数字より少し下まで伸びるので、その分だけ上げて下端をそろえる */
+.flow h3 span { position: relative; top: -1px; font: 700 1.125rem/1.4 var(--round); }
 
 /* 5枚目: 次回の会場 */
 #access { text-align: center; }
@@ -207,7 +211,8 @@ main > * { min-width: 0; }
 .foot .cta { border-color: #fff; font-size: 1.125rem; }
 .foot .cta.line:hover { border-color: var(--brand-pale); }
 .guide { display: grid; gap: var(--s2); justify-items: center; width: 100%; max-width: 68rem; padding-top: var(--s4); border-top: 1px solid rgb(255 255 255 / 0.35); }
-.guide img { width: 9rem; }
+.logo img { display: block; width: 9rem; }
+.logo:hover { opacity: 0.8; }
 .guide > div { display: grid; gap: var(--s1); justify-items: center; }
 .guide nav { display: flex; gap: 0.75rem; font-size: clamp(0.8125rem, 3.6vw, 1rem); white-space: nowrap; }
 @media (max-width: 359px) { .guide nav { gap: 0.5rem; letter-spacing: -0.06em; } }
@@ -225,8 +230,8 @@ main > * { min-width: 0; }
 .lookback { display: flex; width: fit-content; gap: var(--s2); align-items: center; line-height: 1.6; }
 .lookback img { flex: none; width: 9rem; border-radius: var(--s1); }
 .event-date { font-family: var(--date); font-weight: 700; line-height: 1.4; }
-.event-date span { font-family: var(--font); }
 .event-date b { font-size: var(--t4); }
+.event-date i { --d: 1.55em; font-size: calc(var(--t4) * 0.47); }
 .more { width: min(100%, 24rem); margin: var(--s3) auto 0; }
 .term { scroll-margin-top: var(--s2); }
 .card.term h2 { width: auto; min-width: 0; margin: 0 0 var(--s3); padding: 0; background: none; color: var(--brand); font-family: var(--date); font-size: var(--t4); text-align: left; }

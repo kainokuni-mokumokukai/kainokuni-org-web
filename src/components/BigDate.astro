@@ -21,5 +21,5 @@ const yearStyle = `font-size: ${size.toFixed(3)}em; margin-left: ${(indent / 100
 ---
 
 <time class="big-date" datetime={isoDate(date)}>
-  <small style={yearStyle}>{year}</small><span>{m}.<b>{d}</b><i class:list={{ sun: week === '日' }}>{week}</i></span>
+  <small style={yearStyle}>{year}</small><span>{m}.<b>{d}</b><i class:list={{ sun: week === '日', sat: week === '土' }}>{week}</i></span>
 </time>

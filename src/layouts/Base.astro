@@ -86,7 +86,7 @@ const analyticsId = 'G-EV6VXDS2TZ';
       <p class="invite">まずは気軽に<wbr /><span class="keep">のぞきに来てください 😃✨</span></p>
       <p class="actions">{next ? <a class="cta" href={next.connpass}>次回に申し込む</a> : <a class="cta" href="https://kainokuni.connpass.com/">connpassを見る</a>}<a class="cta line" href={urls.discord}>Discordに参加する</a></p>
       <div class="guide">
-        <img src={logo.src} alt="かいのくに もくもく会" width={logo.width} height={logo.height} />
+        <a class="logo" href={urls.home}><img src={logo.src} alt="かいのくに もくもく会 トップページ" width={logo.width} height={logo.height} /></a>
         <div>
           <nav aria-label="フッター">{nav.map(([label, href]) => <a href={href}>{label}</a>)}</nav>
           <p>お問い合わせ <a href="mailto:info@kainokuni.org">info@kainokuni.org</a></p>
